@@ -1,0 +1,14 @@
+{
+  "id": "M-01",
+  "title": "理想 RC 模型",
+  "group": "理论前提",
+  "statement": "理想线性放电遵循约定的解析模型。",
+  "scope": "初值 5 V，时间常数 1 s。",
+  "source": "本地推导与模型假设",
+  "basis": "adopted",
+  "needs": [],
+  "checks": [],
+  "materials": [
+    "verification/F-001/derivation.md"
+  ]
+}

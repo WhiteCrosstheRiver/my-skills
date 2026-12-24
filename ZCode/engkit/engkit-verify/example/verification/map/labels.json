@@ -1,0 +1,148 @@
+{
+  "title": {
+    "zh": "RC 放电曲线",
+    "en": "RC discharge"
+  },
+  "groups": {
+    "人工决定": {
+      "en": "Human review"
+    },
+    "功能": {
+      "en": "Feature"
+    },
+    "后续工作": {
+      "en": "Next steps"
+    },
+    "数值路线": {
+      "en": "Numerics"
+    },
+    "模型": {
+      "en": "Model"
+    },
+    "解析路线": {
+      "en": "Analysis"
+    },
+    "输入": {
+      "en": "Inputs"
+    },
+    "验收任务": {
+      "en": "Checks"
+    },
+    "验收标准": {
+      "en": "Criteria"
+    },
+    "验收蓝图": {
+      "en": "Blueprint"
+    }
+  },
+  "nodes": {
+    "P-01": {
+      "en": [
+        "Ideal circuit",
+        "The circuit has an ideal resistor and capacitor. Temperature, leakage and noise are excluded."
+      ]
+    },
+    "P-02": {
+      "en": [
+        "Initial voltage and units",
+        "Both methods start at 5 V with a time constant of one second."
+      ]
+    },
+    "P-03": {
+      "en": [
+        "Ten sample times",
+        "Ten times between 0 and 25 s include the initial value and the tail near zero."
+      ]
+    },
+    "A-01": {
+      "en": [
+        "Exponential decay",
+        "An integrating factor yields a voltage expression from the initial condition."
+      ]
+    },
+    "A-02": {
+      "en": [
+        "Analytic reference",
+        "Evaluate the voltage at ten times using 50 decimal digits of precision."
+      ]
+    },
+    "B-01": {
+      "en": [
+        "Fixed time grid",
+        "All samples lie on a grid with 0.05 s spacing."
+      ]
+    },
+    "B-02": {
+      "en": [
+        "Fourth-order integration",
+        "RK4 advances from the initial voltage. Both methods share assumptions, so agreement cannot validate the physical model."
+      ]
+    },
+    "C-01": {
+      "en": [
+        "Error budget",
+        "Use an absolute floor near zero and a relative allowance elsewhere. This budget applies only to this regression."
+      ]
+    },
+    "F-001": {
+      "en": [
+        "RC discharge check",
+        "Compare the two voltages at each sample. Every error must be within the agreed limit."
+      ]
+    },
+    "D-01": {
+      "en": [
+        "Simulation scope",
+        "Decide whether to allow only ideal circuits. Hardware measurements are outside this stage."
+      ]
+    },
+    "D-02": {
+      "en": [
+        "Performance comparison",
+        "Both methods ran in one process. No independent repeated timings at equal budgets are available."
+      ]
+    },
+    "D-03": {
+      "en": [
+        "Hardware calibration",
+        "Requires measured values, component distributions and a measurement error model."
+      ]
+    },
+    "BP.E-01": {
+      "en": [
+        "Pointwise error",
+        "All ten voltage samples must meet the combined absolute and relative tolerance. See the reference function and contract."
+      ]
+    },
+    "BP.F-001": {
+      "en": [
+        "Ideal discharge case",
+        "Both error and boundary checks must pass, including the 25 s tail. Only the specified samples are covered."
+      ]
+    },
+    "BP.G-01": {
+      "en": [
+        "Input boundaries",
+        "Preserve the initial value and reject negative and off-grid times. Coverage is limited to three cases."
+      ]
+    },
+    "BP.M-01": {
+      "en": [
+        "Ideal RC model",
+        "Assume linear discharge, 5 V initial voltage and a 1 s time constant. See the local derivation and assumptions."
+      ]
+    },
+    "JOB.V-ERROR": {
+      "en": [
+        "Check errors at ten times",
+        "accuracy · 1 CPU · 0 GPU · S01–S10"
+      ]
+    },
+    "JOB.V-GRID": {
+      "en": [
+        "Check initial and invalid times",
+        "grid · 1 CPU · 0 GPU · start, negative, off-grid"
+      ]
+    }
+  }
+}

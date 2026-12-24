@@ -1,0 +1,83 @@
+{
+  "id": "F-001",
+  "process": {"name":"rc-solve","ncore":1,"ngpus":0},
+  "ledger": true,
+  "performance": "两条路线在同一个前台进程中依次计算。当前只有总时间，不能据此判断哪条路线更快。需要在相同硬件、输入、精度和预算下分别多次计时。",
+  "summary": "在理想电路的十个采样点上，两种算法的差异都在允许范围内。",
+  "scope": "仅限理想电路仿真，初始电压 5 V，时间常数 1 秒。",
+  "excluded": "未覆盖实物测量、元件偏差、其他参数或连续时间区间。",
+  "method": "用公式和逐步模拟分别算一次，再逐点核对结果。",
+  "title": "RC 放电曲线",
+  "quantity": "电容电压",
+  "unit": "V",
+  "claim": "在给定的 10 个时刻，数值积分结果均应落在解析解的误差限以内。",
+  "domain": "理想线性电路，初值 5 V，时间常数 1 s。仅覆盖所列离散时刻，不含元件偏差或仪器噪声。",
+  "input": "5 V 初值 · 时间常数 1 s",
+  "reference": "指数解析解",
+  "candidate": "四阶数值积分",
+  "reference_method": "50 位十进制计算 5 × exp(−t)，直接求各时刻电压。",
+  "candidate_method": "从相同初值开始，每步 0.05 s，用经典 RK4 逐步推进。",
+  "atol": "1e-8",
+  "rtol": "1e-6",
+  "rationale": "示例为近零值留出 10 nV 绝对误差，对正常幅值另给百万分之一相对误差。阈值仅用于算法回归，未获产品负责人批准。",
+  "review": "本阶段是否只将求解器用于理想电路仿真，实物测量另行验证？",
+  "materials": [
+    "reference.py",
+    "candidate.py",
+    "run.py",
+    "derivation.md"
+  ],
+  "reproduce": "run_job.py plan.json T0 <new-run-id> -- python -B verification/F-001/run.py",
+  "cases": [
+    {
+      "id": "S01",
+      "label": "0 s",
+      "t": "0"
+    },
+    {
+      "id": "S02",
+      "label": "0.25 s",
+      "t": "0.25"
+    },
+    {
+      "id": "S03",
+      "label": "0.5 s",
+      "t": "0.5"
+    },
+    {
+      "id": "S04",
+      "label": "1 s",
+      "t": "1"
+    },
+    {
+      "id": "S05",
+      "label": "2 s",
+      "t": "2"
+    },
+    {
+      "id": "S06",
+      "label": "3 s",
+      "t": "3"
+    },
+    {
+      "id": "S07",
+      "label": "4 s",
+      "t": "4"
+    },
+    {
+      "id": "S08",
+      "label": "5 s",
+      "t": "5"
+    },
+    {
+      "id": "S09",
+      "label": "10 s",
+      "t": "10"
+    },
+    {
+      "id": "S10",
+      "label": "25 s",
+      "t": "25"
+    }
+  ]
+}

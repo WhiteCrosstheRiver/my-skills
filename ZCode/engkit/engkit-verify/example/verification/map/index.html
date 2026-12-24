@@ -1,0 +1,651 @@
+<!-- generated: engkit-atlas -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>EngKit · Proof Atlas</title>
+<style>:root{--ink:#182841;--ink2:#425474;--muted:#5b6d88;--line:#dce3ee;--blue:#304fc6;--tint:#ecf1ff;--paper:#fff;--pale:#f6f8fc;--amber:#a15c09;--orange:#df872d;--red:#b33247;--teal:#087565}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.55 "Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;background:var(--pale);color:var(--ink)}
+button,input{font:inherit;color:inherit;background:none;padding:0;border:0;min-width:0}
+button,a{cursor:pointer;text-decoration:none}button:hover,a{color:var(--blue)}
+button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:3px solid #83a3fa;outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1{font-weight:650;font-size:clamp(21px,2.1vw,29px);letter-spacing:-.03em}
+h2{font-size:21px;line-height:1.34;letter-spacing:-.02em;font-weight:650}
+h3{font-size:14px;margin:22px 0 8px;font-weight:650}
+small,.meta,#stats,footer,#caption,#legend,#context{font-size:13px;color:var(--muted)}
+.frame{max-width:1630px;width:94%;margin:auto}
+.bar,.brand,.actions,.zoom,nav,#legend,form,.chips,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{justify-content:space-between}
+header{background:white;border-bottom:1px solid var(--line)}
+header .bar{min-height:68px;padding:12px 0}
+.brand{font-weight:700;font-size:19px;letter-spacing:-.03em}
+.brand span{font-size:14px;letter-spacing:0;font-weight:500;border-left:1px solid var(--line);padding-left:13px;margin-left:4px;color:var(--ink2)}
+form{background:var(--pale);padding:7px 12px;border:1px solid var(--line);border-radius:10px;flex-wrap:nowrap;width:min(440px,38vw);color:var(--muted)}
+form:focus-within{outline:2px solid #92a9f8}
+form input{flex:1;outline:none!important;color:var(--ink)}
+form button{font-weight:600;color:var(--blue)}
+kbd,.mono{font:12px/1.55 Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
+kbd,#lang{padding:2px 7px;border-radius:5px;border:1px solid var(--line);background:white}
+#lang{font-size:13px;line-height:25px;font-weight:600}
+.actions{gap:13px;font-size:13px}
+#hero{padding:22px 0 18px}#stats{margin-top:3px;font-variant-numeric:tabular-nums}
+.btn,.pill{display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;font-size:13px;font-weight:550;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink2);gap:7px}
+.btn:hover,.pill:hover,.entry:hover,.node:hover{border-color:#aab9f7;color:var(--blue);background:#f4f7ff}
+.btn.main{background:var(--blue);border-color:var(--blue);color:white}
+.btn.main:hover{background:#2340ad}.wide{width:100%}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,26vw,400px);gap:16px}
+.panel,dialog{background:var(--paper);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0;box-shadow:0 3px 12px #1c427005}
+#map{display:flex;flex-direction:column}
+.tools{padding:13px 16px;border-bottom:1px solid var(--line)}
+nav,.zoom{gap:1px;border-radius:9px;padding:4px;background:#f1f4f9;font-size:13px}
+nav button,.zoom button{border-radius:6px;padding:6px 13px;line-height:20px;font-weight:550;color:var(--ink2)}
+nav button[aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 1px 5px #11264720}
+.zoom{padding:1px;border:1px solid var(--line);background:white;flex-wrap:nowrap}
+.zoom button{font-size:20px;padding:5px 11px}.zoom button:hover{background:var(--pale)}
+#level{min-width:38px;text-align:center;font:12px/1.5 Consolas,monospace;color:var(--ink2)}
+#board{background:radial-gradient(#d5deed .75px,transparent .85px) 0 0/17px 17px,#f9fbff;flex:1;display:flex;flex-direction:column;isolation:isolate}
+#context,#caption{min-height:50px;padding:11px 19px;overflow-wrap:anywhere}
+#context{font-weight:550;color:var(--ink2)}
+#scene{position:relative;flex:1;display:grid;align-items:center}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#layer{position:relative;min-width:0}
+.cluster{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;max-width:180px}
+.cluster svg{display:block;overflow:visible;filter:drop-shadow(0 3px 4px #213d740a)}
+.cluster span{display:block;max-width:100%;padding:4px 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:white;font-size:13px;line-height:1.4;font-weight:600;border:1px solid #d8e1ef;border-radius:7px}
+.cluster em{font:12px/1.5 Consolas,monospace;margin-left:7px;color:var(--muted)}
+.cluster[aria-pressed=true] span,.cluster:hover span{color:white;background:#213a78;border-color:#213a78}
+.cluster[aria-pressed=true] em,.cluster:hover em{color:#e1ebff}
+.cluster:hover svg{filter:drop-shadow(0 0 7px #618aff38)}
+#legend,#route{padding:14px 18px;border-top:1px solid var(--line);gap:18px;font-size:12px}
+#route{border-top:0;border-bottom:1px solid var(--line);max-height:155px;overflow:auto}
+#route small{display:block;margin-bottom:6px}
+.line{gap:6px}
+.dot{width:9px;height:9px;display:inline-block;border-radius:50%;background:#4968d8}
+.dot.issue{background:var(--orange)}
+.wire{display:inline-block;width:21px;border-top:2px solid #718aca}
+.wire.soft{border-top-style:dashed}
+#aside{display:flex;flex-direction:column;max-height:calc(100vh - 205px);min-height:580px;overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin}
+.pad{padding:20px}.pad h2{margin:13px 0 8px}.pad p,article p{color:var(--ink2);line-height:1.75;margin:9px 0 16px}
+.pad .wide{margin-top:12px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 5px}
+.info div{padding:10px 13px;background:var(--pale);border-radius:9px}
+.info strong{font-size:22px;display:block;font-weight:600;font-variant-numeric:tabular-nums}
+.chips{gap:6px}
+.pill{border:0;padding:6px 9px;background:var(--tint);text-align:left;color:#28468e;overflow-wrap:anywhere;max-width:100%;font-weight:500}
+.pill:hover{background:#dae4ff}
+.tag{display:inline-block;color:#3451ab;background:#e9efff;border-radius:5px;padding:3px 7px;font-size:12px;line-height:1.4;font-weight:550}
+.tag.bad{color:var(--red);background:#ffedf1}.tag.wait{color:var(--amber);background:#fff1da}
+.tag.good{color:var(--teal);background:#def8f0}.tag.old{color:#4d607b;background:#eaf0f6}
+.entry{display:block;width:100%;text-align:left;padding:12px 18px;border-top:1px solid #edf1f8;overflow-wrap:anywhere}
+.entry b,.node b{display:block;margin:5px 0;font-weight:600;line-height:1.38}
+.path{padding:12px;background:var(--pale);border-radius:8px;margin:10px 0 12px;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 3%;align-items:center;gap:7%}
+.col{display:grid;gap:12px;min-width:0}
+.col>small{text-align:center}
+.node{display:block;border-radius:11px;border:1px solid #cdd9eb;padding:12px;text-align:left;background:white;overflow-wrap:anywhere;min-width:0;box-shadow:0 3px 8px #14345908}
+.node.active,.node[aria-pressed=true]{background:#f1f5ff;border:1.5px solid #3b5ddd;box-shadow:0 0 0 4px #3b5ddd14}
+.node.active b{font-size:16px}
+.mini{position:absolute;transform:translate(-50%,-50%);font-size:13px;padding:9px 10px}
+.mini .mono,.mini b{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.mini b{margin-bottom:0}.mini .dot{margin-right:5px}
+#reader{max-width:900px;margin:24px auto;padding:clamp(18px,4vw,46px);overflow-wrap:anywhere}
+#reader h1{margin-top:14px}#reader h3{border-top:1px solid var(--line);padding-top:19px}
+#reader .entry{padding:10px 0}
+footer{margin:14px 0 25px}dialog{width:min(820px,94vw);padding:18px;color:inherit}dialog::backdrop{background:#0a1b3b65}
+pre{font:13px/1.65 Consolas,monospace;max-height:60vh;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--pale);padding:14px;overflow:auto;border-radius:10px}
+#notice{margin:16px 0;padding:12px 16px;border-radius:9px;color:#85400b;background:#fff1d8;overflow-wrap:anywhere}
+@media(max-width:1020px){.workspace{grid-template-columns:1fr}#aside{max-height:520px;min-height:auto}.frame{width:95%}}
+@media(max-width:720px){.frame{width:94%}form{order:3;width:100%}kbd,.brand span{display:none}#hero{padding:13px 0}.tools{padding:9px 11px;gap:8px}nav button{padding:6px 9px}.cluster span{font-size:12px;padding:3px 5px}.cluster em{margin-left:4px}.actions{gap:8px}.btn{padding:8px 10px}#caption,#context{padding:9px 12px;font-size:12px}#legend{padding:12px;gap:9px}.cols{display:flex;flex-direction:column;gap:18px}.col{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.col>*:first-child,.col>.active,.col>.btn{grid-column:1/-1}.col .node{padding:9px}.pad{padding:15px}.mini{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="frame bar">
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#324fc8"/><g fill="white"><circle cx="9" cy="9" r="3"/><circle cx="9" cy="23" r="3"/><circle cx="23" cy="16" r="3"/><path d="M9 9L23 16L9 23" fill="none" stroke="white" stroke-width="2"/></g></svg>EngKit<span data-t="brand"></span></div>
+<form id="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="term" type="search" autocomplete="off"><kbd>Ctrl K</kbd><button data-t="find"></button></form>
+<div class="actions"><a id="archive" href="../index.html" data-t="archive" hidden></a><button id="lang"></button></div>
+</div></header>
+<main class="frame">
+<div id="notice" role="alert" hidden></div>
+<div id="hero" class="bar">
+<div><h1 id="title"></h1><p id="stats"></p></div>
+<div class="actions"><button id="issues" class="btn"></button><button class="btn main" id="home" data-t="home"></button></div>
+</div>
+<div class="workspace" id="workspace">
+<section class="panel" id="map">
+<div class="bar tools">
+<nav><button id="overview" data-t="overview"></button><button id="module" data-t="module"></button><button id="focus" data-t="focus"></button></nav>
+<div class="actions"><button id="back" data-t="back"></button><div class="zoom"><button id="out">−</button><span id="level"></span><button id="in">+</button></div></div>
+</div>
+<div id="route" hidden></div>
+<div id="board"><div id="context" class="bar"></div><div id="scene"><svg id="wires" aria-hidden="true"></svg><div id="layer"></div></div><div class="bar" id="caption"></div></div>
+<div id="legend"></div>
+</section>
+<aside class="panel" id="aside" aria-live="polite"></aside>
+</div>
+<article class="panel" id="reader" hidden></article>
+<footer id="note"></footer>
+</main>
+<dialog id="dialog"><div class="bar"><b id="file"></b><button class="btn" id="close" data-t="close"></button></div><pre id="code"></pre></dialog>
+<script type="application/json" id="payload">{"total":18,"count":23,"groupCount":10,"issues":8,"key":"F-001","home":1,"indexed":false,"top":{"groups":[["人工决定",1,1,0,1],["功能",1,0,1,1],["后续工作",2,2,2,1],["数值路线",2,0,3,1],["模型",1,0,4,1],["解析路线",2,0,5,1],["输入",2,0,6,1],["验收任务",2,2,7,1],["验收标准",1,0,8,1],["验收蓝图",4,3,9,1]],"pairs":[[0,2,1,1],[1,0,1,1],[1,2,1,1],[1,9,1,0],[3,1,1,1],[4,2,1,1],[4,3,1,1],[4,5,1,1],[5,1,1,1],[6,3,2,2],[6,5,2,2],[6,8,1,1],[7,9,3,3],[8,1,1,1]],"step":1,"base":0},"fan":12,"window":12,"page":24,"imported":false,"receipt":null,"hasSources":true,"archive":true,"groupNames":{"人工决定":{"en":"Human review"},"功能":{"en":"Feature"},"后续工作":{"en":"Next steps"},"数值路线":{"en":"Numerics"},"模型":{"en":"Model"},"解析路线":{"en":"Analysis"},"输入":{"en":"Inputs"},"验收任务":{"en":"Checks"},"验收标准":{"en":"Criteria"},"验收蓝图":{"en":"Blueprint"}},"title":{"zh":"RC 放电曲线","en":"RC discharge"},"layout":{},"legend":[],"kinds":{},"tiles":{},"labels":[["A-01","en","Exponential decay","An integrating factor yields a voltage expression from the initial condition."],["A-02","en","Analytic reference","Evaluate the voltage at ten times using 50 decimal digits of precision."],["B-01","en","Fixed time grid","All samples lie on a grid with 0.05 s spacing."],["B-02","en","Fourth-order integration","RK4 advances from the initial voltage. Both methods share assumptions, so agreement cannot validate the physical model."],["BP.E-01","en","Pointwise error","All ten voltage samples must meet the combined absolute and relative tolerance. See the reference function and contract."],["BP.F-001","en","Ideal discharge case","Both error and boundary checks must pass, including the 25 s tail. Only the specified samples are covered."],["BP.G-01","en","Input boundaries","Preserve the initial value and reject negative and off-grid times. Coverage is limited to three cases."],["BP.M-01","en","Ideal RC model","Assume linear discharge, 5 V initial voltage and a 1 s time constant. See the local derivation and assumptions."],["C-01","en","Error budget","Use an absolute floor near zero and a relative allowance elsewhere. This budget applies only to this regression."],["D-01","en","Simulation scope","Decide whether to allow only ideal circuits. Hardware measurements are outside this stage."],["D-02","en","Performance comparison","Both methods ran in one process. No independent repeated timings at equal budgets are available."],["D-03","en","Hardware calibration","Requires measured values, component distributions and a measurement error model."],["F-001","en","RC discharge check","Compare the two voltages at each sample. Every error must be within the agreed limit."],["JOB.V-ERROR","en","Check errors at ten times","accuracy · 1 CPU · 0 GPU · S01–S10"],["JOB.V-GRID","en","Check initial and invalid times","grid · 1 CPU · 0 GPU · start, negative, off-grid"],["P-01","en","Ideal circuit","The circuit has an ideal resistor and capacitor. Temperature, leakage and noise are excluded."],["P-02","en","Initial voltage and units","Both methods start at 5 V with a time constant of one second."],["P-03","en","Ten sample times","Ten times between 0 and 25 s include the initial value and the tail near zero."]],"nodes":[["A-01","解析路线","指数衰减方程","derived","把微分方程乘以积分因子，从初始电压得到随时间衰减的表达式。","verification/F-001/derivation.md"],["A-02","解析路线","解析参考值","computed","用 50 位十进制精度直接计算 10 个时刻的参考电压。","verification/F-001/reference.py"],["B-01","数值路线","固定步长网格","given","每步推进 0.05 秒，所有采样点都落在这个网格上。","verification/F-001/candidate.py"],["B-02","数值路线","四阶数值积分","computed","使用 RK4 从初始状态逐步推算。它和解析路线共享假设，不能检查模型本身是否符合实物。","verification/F-001/candidate.py"],["BP.E-01","验收蓝图","逐点误差","pending","所有样本满足契约规定的绝对与相对组合限。 十个指定时刻，单位为 V。 解析函数与验收契约","verification/blueprint/claims/E-01.json"],["BP.F-001","验收蓝图","理想放电算例","pending","误差与输入边界均通过，必须包含 25 秒长尾。 仅支持指定离散样本。 本轮数值算例与边界检查","verification/blueprint/claims/F-001.json"],["BP.G-01","验收蓝图","输入边界","pending","必须保留规定初值并拒绝负时间和网格外时间。 仅检验三个声明的样本。 候选接口行为","verification/blueprint/claims/G-01.json"],["BP.M-01","验收蓝图","理想 RC 模型","adopted","理想线性放电遵循约定的解析模型。 初值 5 V，时间常数 1 s。 本地推导与模型假设","verification/blueprint/claims/M-01.json"],["C-01","验收标准","误差限与判定规则","given","近零区保留固定误差限，其他区域按参考电压比例再增加余量。仅用于本次数值比较。","verification/F-001/contract.json"],["D-01","人工决定","仿真适用范围","pending","需要决定是否只开放理想电路算例。实物测量不在本阶段范围内。",""],["D-02","后续工作","性能对比","unverified","目前两条算法在同一个进程内运行。尚无独立、同预算的重复计时，不能判断谁更快。",""],["D-03","后续工作","真实电路校准","blocked","需要实际测量值、元件参数分布和测量误差模型。",""],["F-001","功能","RC 放电曲线核验","measured","把两种方法得到的电压逐点比较。每个点都要满足预先规定的上限。","verification/F-001/acceptance.md"],["JOB.V-ERROR","验收任务","核对全部十个采样点的绝对与相对误差","pending","accuracy · 1 CPU · 0 GPU · S01, S02, S03, S04, S05, S06, S07, S08, S09, S10","verification/blueprint/blueprint.json"],["JOB.V-GRID","验收任务","检查初值与两种非法时间","pending","grid · 1 CPU · 0 GPU · start, negative, off-grid","verification/blueprint/blueprint.json"],["P-01","模型","理想电路假设","assumption","电路只含理想电阻与电容。没有考虑温度、漏电和测量噪声。","verification/F-001/derivation.md"],["P-02","输入","统一初值与单位","given","以 5 V 为起点，时间常数为 1 秒。两种算法共用这组输入。","verification/F-001/contract.json"],["P-03","输入","十个采样时刻","given","在 0 到 25 秒之间取十个指定时刻，包括初始点和接近零的长尾。","verification/F-001/contract.json"]],"edges":[["A-01","A-02","needs"],["A-02","F-001","needs"],["B-01","B-02","needs"],["B-02","F-001","needs"],["BP.E-01","BP.F-001","needs"],["BP.G-01","BP.F-001","needs"],["BP.M-01","BP.E-01","needs"],["C-01","F-001","needs"],["D-01","D-03","needs"],["F-001","BP.F-001","uses"],["F-001","D-01","needs"],["F-001","D-02","needs"],["JOB.V-ERROR","BP.E-01","checks"],["JOB.V-ERROR","BP.F-001","checks"],["JOB.V-GRID","BP.G-01","checks"],["P-01","A-01","needs"],["P-01","B-02","needs"],["P-01","D-03","needs"],["P-02","A-01","needs"],["P-02","B-01","needs"],["P-02","C-01","needs"],["P-03","A-02","needs"],["P-03","B-01","needs"]],"sources":{"verification/F-001/acceptance.md":"# F-001 · RC 放电曲线 · 数值验收通过\r\n\r\n证据版本 `27baa1afa64af99127a0efa03c866cc781d693623d67240b78c6d6aaf97082f1`，环境 Python 3.13.9。本页由检查器生成。\r\n样本结果仅适用于本次约定的范围。\r\n\r\n## 本段计算资源\r\n\r\n`name=rc-solve`　`ncore=1`　`ngpus=0`　`run_id=solve-02`\r\nCPU 编号 [0]，GPU 编号 []。分配量不能代表实际使用率。\r\n\r\n## 待检命题与边界\r\n\r\n在给定的 10 个时刻，数值积分结果均应落在解析解的误差限以内。\r\n\r\n理想线性电路，初值 5 V，时间常数 1 s。仅覆盖所列离散时刻，不含元件偏差或仪器噪声。\r\n\r\n- A · 指数解析解　50 位十进制计算 5 × exp(−t)，直接求各时刻电压。\r\n- B · 四阶数值积分　从相同初值开始，每步 0.05 s，用经典 RK4 逐步推进。\r\n- 判定　`|B − A| ≤ 1e-8 V + 1e-6 × |A|`，逐点检查，等号通过。\r\n- 依据　示例为近零值留出 10 nV 绝对误差，对正常幅值另给百万分之一相对误差。阈值仅用于算法回归，未获产品负责人批准。\r\n\r\n## 样本核对\r\n\r\n参考、候选、绝对误差和上限均以 V 计。显示值已舍入，判断使用原始十进制串。\r\n\r\n| ID | 输入 | 参考 A | 候选 B | 绝对误差 | 上限 | 已用比例 | 判定 |\r\n| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |\r\n| S01 | 0 s | 5.00000E+0 | 5.00000E+0 | 0 | 5.01000E-6 | 0% | 通过 |\r\n| S02 | 0.25 s | 3.89400E+0 | 3.89400E+0 | 5.28617E-8 | 3.90400E-6 | 1.35404% | 通过 |\r\n| S03 | 0.5 s | 3.03265E+0 | 3.03265E+0 | 8.23375E-8 | 3.04265E-6 | 2.70611% | 通过 |\r\n| S04 | 1 s | 1.83940E+0 | 1.83940E+0 | 9.98805E-8 | 1.84940E-6 | 5.40070% | 通过 |\r\n| S05 | 2 s | 6.76676E-1 | 6.76676E-1 | 7.34880E-8 | 6.86676E-7 | 10.7020% | 通过 |\r\n| S06 | 3 s | 2.48935E-1 | 2.48935E-1 | 4.05521E-8 | 2.58935E-7 | 15.6611% | 通过 |\r\n| S07 | 4 s | 9.15782E-2 | 9.15782E-2 | 1.98910E-8 | 1.01578E-7 | 19.5820% | 通过 |\r\n| S08 | 5 s | 3.36897E-2 | 3.36897E-2 | 9.14688E-9 | 4.36897E-8 | 20.9360% | 通过 |\r\n| S09 | 10 s | 2.27000E-4 | 2.27000E-4 | 1.23262E-10 | 1.02270E-8 | 1.20526% | 通过 |\r\n| S10 | 25 s | 6.94397E-11 | 6.94398E-11 | 9.42656E-17 | 1.00000E-8 | 9.42656e-7% | 通过 |\r\n\r\n## 复现与本地材料\r\n\r\n先审查材料，再在此目录运行 `run_job.py plan.json T0 \u003cnew-run-id> -- python -B verification/F-001/run.py`。\r\n使用 engkit-verify 的 `scripts/evidence.py .` 核对结果。文本摘要采用 UTF-8 和 LF。\r\n\r\n- [contract.json](contract.json)　`7a9ce66b727cbd8a10b4d660bb10ce9a1dc7cbe9514948ee2a9307a4217d1a67`\r\n- [reference.py](reference.py)　`53ca8fd65d874c1ac993e7ecb2c6bf20ce0e180fe333eb9af8692e473997569f`\r\n- [candidate.py](candidate.py)　`2cf3b0ffdf49235e4d8d06f4e0549016c46db170828cb61f7fa31d679e2f79b7`\r\n- [run.py](run.py)　`1e49ec093b12fde663d8f36e4d2af64af992d4c8e5d5806a71ca79d915dd6b9a`\r\n- [derivation.md](derivation.md)　`ca65ab66d94858d4c3aa291112f3732447f89d407ca4482d3f86e30ad92ecc4d`\r\n- [observations.json](observations.json)　`27baa1afa64af99127a0efa03c866cc781d693623d67240b78c6d6aaf97082f1`\r\n- [network.json](network.json)　`ad9cd650326bb8cb2807bbf4fd6ad6cc54dba770d464af59a73802067958b029`\r\n\r\n## 人工审计\r\n\r\n本阶段是否只将求解器用于理想电路仿真，实物测量另行验证？\r\n\r\n用户只需确认范围与风险。数值核对不能代替批准。依赖网络变化后需重新核对关联结论。\r\n","verification/F-001/candidate.py":"\"\"\"Fixed-step RK4 for the ideal circuit with time constant 1 s.\"\"\"\nfrom decimal import Decimal\n\n\ndef voltage(t):\n    steps = Decimal(t) / Decimal(\"0.05\")\n    if steps \u003c 0 or steps != int(steps):\n        raise ValueError(\"sample must lie on the integration grid\")\n    h = 0.05\n    u = 5.0\n    for _ in range(int(steps)):\n        k1 = -u\n        k2 = -(u + h * k1 / 2)\n        k3 = -(u + h * k2 / 2)\n        k4 = -(u + h * k3)\n        u += h * (k1 + 2*k2 + 2*k3 + k4) / 6\n    return repr(u)\n","verification/F-001/contract.json":"{\n  \"id\": \"F-001\",\n  \"process\": {\"name\":\"rc-solve\",\"ncore\":1,\"ngpus\":0},\n  \"ledger\": true,\n  \"performance\": \"两条路线在同一个前台进程中依次计算。当前只有总时间，不能据此判断哪条路线更快。需要在相同硬件、输入、精度和预算下分别多次计时。\",\n  \"summary\": \"在理想电路的十个采样点上，两种算法的差异都在允许范围内。\",\n  \"scope\": \"仅限理想电路仿真，初始电压 5 V，时间常数 1 秒。\",\n  \"excluded\": \"未覆盖实物测量、元件偏差、其他参数或连续时间区间。\",\n  \"method\": \"用公式和逐步模拟分别算一次，再逐点核对结果。\",\n  \"title\": \"RC 放电曲线\",\n  \"quantity\": \"电容电压\",\n  \"unit\": \"V\",\n  \"claim\": \"在给定的 10 个时刻，数值积分结果均应落在解析解的误差限以内。\",\n  \"domain\": \"理想线性电路，初值 5 V，时间常数 1 s。仅覆盖所列离散时刻，不含元件偏差或仪器噪声。\",\n  \"input\": \"5 V 初值 · 时间常数 1 s\",\n  \"reference\": \"指数解析解\",\n  \"candidate\": \"四阶数值积分\",\n  \"reference_method\": \"50 位十进制计算 5 × exp(−t)，直接求各时刻电压。\",\n  \"candidate_method\": \"从相同初值开始，每步 0.05 s，用经典 RK4 逐步推进。\",\n  \"atol\": \"1e-8\",\n  \"rtol\": \"1e-6\",\n  \"rationale\": \"示例为近零值留出 10 nV 绝对误差，对正常幅值另给百万分之一相对误差。阈值仅用于算法回归，未获产品负责人批准。\",\n  \"review\": \"本阶段是否只将求解器用于理想电路仿真，实物测量另行验证？\",\n  \"materials\": [\n    \"reference.py\",\n    \"candidate.py\",\n    \"run.py\",\n    \"derivation.md\"\n  ],\n  \"reproduce\": \"run_job.py plan.json T0 \u003cnew-run-id> -- python -B verification/F-001/run.py\",\n  \"cases\": [\n    {\n      \"id\": \"S01\",\n      \"label\": \"0 s\",\n      \"t\": \"0\"\n    },\n    {\n      \"id\": \"S02\",\n      \"label\": \"0.25 s\",\n      \"t\": \"0.25\"\n    },\n    {\n      \"id\": \"S03\",\n      \"label\": \"0.5 s\",\n      \"t\": \"0.5\"\n    },\n    {\n      \"id\": \"S04\",\n      \"label\": \"1 s\",\n      \"t\": \"1\"\n    },\n    {\n      \"id\": \"S05\",\n      \"label\": \"2 s\",\n      \"t\": \"2\"\n    },\n    {\n      \"id\": \"S06\",\n      \"label\": \"3 s\",\n      \"t\": \"3\"\n    },\n    {\n      \"id\": \"S07\",\n      \"label\": \"4 s\",\n      \"t\": \"4\"\n    },\n    {\n      \"id\": \"S08\",\n      \"label\": \"5 s\",\n      \"t\": \"5\"\n    },\n    {\n      \"id\": \"S09\",\n      \"label\": \"10 s\",\n      \"t\": \"10\"\n    },\n    {\n      \"id\": \"S10\",\n      \"label\": \"25 s\",\n      \"t\": \"25\"\n    }\n  ]\n}\n","verification/F-001/derivation.md":"# F-001 的论证与复算依据\n\n**命题**　在 [契约](contract.json) 列出的每一个时刻，固定步长求得的电压与独立解析参考之差满足契约上界。对象是这组实现与样本。解析推导说明参考函数为什么适用，数值检查只裁定实际运行的样本。本例没有 Lean 证明文件。\n\n## 前提与推导\n\n1. 设时间单位为秒，电压单位为伏特。采用理想模型 `du/dt = −u/τ`，`τ = 1 s`，`u(0) = 5 V`。时间非负且为 0.05 秒整数倍。选择 25 秒覆盖近零输出。\n2. 对任何可导解，`d(exp(t/τ)·u(t))/dt = exp(t/τ)·(u′ + u/τ) = 0`。代入初值得 `u(t) = 5·exp(−t/τ)`。直接求导和代入零点可核查原方程与初值。正值、单调递减、在一个时间常数处为 5/e 可作额外反例检查。\n3. 路线 A 用 [reference.py](reference.py) 的十进制指数函数计算上式，工作精度为 50 位，输出仍有舍入。路线 B 用 [candidate.py](candidate.py) 的二进制浮点经典 RK4，每步评估四次斜率。令 `z = −h/τ`，单步因子在实数运算下等于 `1 + z + z²/2 + z³/6 + z⁴/24`，与指数展开的前五项匹配。没有据此推断浮点全域误差界。\n4. 两路共享模型、参数和采样时刻。模型失配或单位约定同时出错时，两路可能共同通过。改变模型、步长、舍入实现、采样或阈值后须重算。应用到实测数据前还需单独校准传感器和噪声模型。\n\n## 如何复核\n\n- 审查本目录三个 Python 文件，按 [运行说明](../../../SKILL.md) 通过 `run_job.py` 分配处理器，执行 `run.py` 生成 [逐点结果](observations.json)。在技能目录使用检查器复算误差，见 [验收记录](acceptance.md)。\n- 检查 0 秒与 1 秒的基准值，近零时不要只看相对误差。把一份副本中的任意候选结果改到上限以外，检查器应拒绝。删样本、改变单位或保留旧材料摘要也应拒绝。\n- 阈值的来源与尚待决定的问题写在契约。项目负责人同意后才能提升为正式标准。这里没有实物电路验证、跨设备保证或任何发布批准。\n","verification/F-001/reference.py":"\"\"\"Closed form for the fixed demonstration, with a 50-digit working precision.\"\"\"\nfrom decimal import Decimal, localcontext\n\n\ndef reference(t):\n    with localcontext() as ctx:\n        ctx.prec = 50\n        return str(Decimal(5) * (-Decimal(t)).exp())\n","verification/blueprint/blueprint.json":"{\n  \"roadmap\": {\n    \"version\": \"1.1.1\",\n    \"revision\": 1,\n    \"major\": \"建立可复现的理想电路仿真\",\n    \"minor\": \"RK4 与解析路线独立对照\",\n    \"patch\": \"核实网格拒绝行为和长尾误差\"\n  },\n  \"scope\": \"仅限本例的 10 个时刻及声明的输入边界\",\n  \"environment\": \"CPython 3.13.9 / binary64 / decimal 50 / Windows x64 / CPU\",\n  \"targets\": [\n    \"F-001\"\n  ],\n  \"goal\": \"确认离散放电算例满足精度与输入约束\",\n  \"constraints\": \"拒绝漏测和超限。只写各自的本地结果，不进行性能推断。\",\n  \"pool\": {\n    \"ncore\": 2,\n    \"ngpus\": 0\n  },\n  \"host\": {\n    \"kind\": \"local\"\n  },\n  \"tasks\": [\n    {\n      \"id\": \"V-GRID\",\n      \"kind\": \"compute\",\n      \"name\": \"grid\",\n      \"goal\": \"检查初值与两种非法时间\",\n      \"reads\": [\n        \"verification/blueprint/check.py\",\n        \"verification/F-001/candidate.py\"\n      ],\n      \"writes\": [\n        \"verification/blueprint/grid.json\"\n      ],\n      \"needs\": [],\n      \"ncore\": 1,\n      \"ngpus\": 0,\n      \"estimate_s\": 2,\n      \"state\": \"todo\",\n      \"checks\": [\n        \"检查初值与两种非法时间\"\n      ],\n      \"cases\": [\n        \"start\",\n        \"negative\",\n        \"off-grid\"\n      ],\n      \"reuse\": true\n    },\n    {\n      \"id\": \"V-ERROR\",\n      \"kind\": \"compute\",\n      \"name\": \"accuracy\",\n      \"goal\": \"核对全部十个采样点的绝对与相对误差\",\n      \"reads\": [\n        \"verification/blueprint/check.py\",\n        \"verification/F-001/reference.py\",\n        \"verification/F-001/candidate.py\",\n        \"verification/F-001/contract.json\"\n      ],\n      \"writes\": [\n        \"verification/blueprint/accuracy.json\"\n      ],\n      \"needs\": [],\n      \"ncore\": 1,\n      \"ngpus\": 0,\n      \"estimate_s\": 4,\n      \"state\": \"todo\",\n      \"checks\": [\n        \"核对全部十个采样点的绝对与相对误差\"\n      ],\n      \"cases\": [\n        \"S01\",\n        \"S02\",\n        \"S03\",\n        \"S04\",\n        \"S05\",\n        \"S06\",\n        \"S07\",\n        \"S08\",\n        \"S09\",\n        \"S10\"\n      ],\n      \"reuse\": true\n    }\n  ]\n}\n","verification/blueprint/claims/E-01.json":"{\n  \"id\": \"E-01\",\n  \"title\": \"逐点误差\",\n  \"group\": \"数值\",\n  \"statement\": \"所有样本满足契约规定的绝对与相对组合限。\",\n  \"scope\": \"十个指定时刻，单位为 V。\",\n  \"source\": \"解析函数与验收契约\",\n  \"basis\": \"checked\",\n  \"needs\": [\n    \"M-01\"\n  ],\n  \"checks\": [\n    \"V-ERROR\"\n  ],\n  \"materials\": [\n    \"verification/F-001/reference.py\",\n    \"verification/F-001/contract.json\",\n    \"verification/F-001/candidate.py\"\n  ]\n}\n","verification/blueprint/claims/F-001.json":"{\n  \"id\": \"F-001\",\n  \"title\": \"理想放电算例\",\n  \"group\": \"功能\",\n  \"statement\": \"误差与输入边界均通过，必须包含 25 秒长尾。\",\n  \"scope\": \"仅支持指定离散样本。\",\n  \"source\": \"本轮数值算例与边界检查\",\n  \"basis\": \"checked\",\n  \"needs\": [\n    \"G-01\",\n    \"E-01\"\n  ],\n  \"checks\": [\n    \"V-ERROR\"\n  ],\n  \"materials\": [\n    \"verification/F-001/contract.json\"\n  ]\n}\n","verification/blueprint/claims/G-01.json":"{\n  \"id\": \"G-01\",\n  \"title\": \"输入边界\",\n  \"group\": \"接口\",\n  \"statement\": \"必须保留规定初值并拒绝负时间和网格外时间。\",\n  \"scope\": \"仅检验三个声明的样本。\",\n  \"source\": \"候选接口行为\",\n  \"basis\": \"checked\",\n  \"needs\": [],\n  \"checks\": [\n    \"V-GRID\"\n  ],\n  \"materials\": [\n    \"verification/F-001/candidate.py\"\n  ]\n}\n","verification/blueprint/claims/M-01.json":"{\n  \"id\": \"M-01\",\n  \"title\": \"理想 RC 模型\",\n  \"group\": \"理论前提\",\n  \"statement\": \"理想线性放电遵循约定的解析模型。\",\n  \"scope\": \"初值 5 V，时间常数 1 s。\",\n  \"source\": \"本地推导与模型假设\",\n  \"basis\": \"adopted\",\n  \"needs\": [],\n  \"checks\": [],\n  \"materials\": [\n    \"verification/F-001/derivation.md\"\n  ]\n}\n"}}</script>
+<script>"use strict";
+const $=id=>document.getElementById(id), D=JSON.parse($("payload").textContent), board=$("board"),layer=$("layer"),aside=$("aside");
+const words={
+ brand:["证据地图","Proof Atlas"],title:["项目脑图","Project map"],archive:["版本档案 ↗","Archive ↗"],
+ term:["搜索编号、标题、算法或文件","Search ID, title, algorithm or file"],find:["搜索","Find"],close:["关闭","Close"],
+ modules:["个模块","modules"],items:["个条目","entries"],links:["条关系","links"],local:["本地索引","Local index"],offline:["离线快照","Offline"],
+ issues:["待处理","Open"],home:["定位主结论","Main claim"],overview:["模块全景","Overview"],module:["模块内部","Module"],focus:["依赖路径","Dependencies"],
+ back:["← 返回","← Back"],out:["缩小一层","Zoom out"],in:["放大一层","Zoom in"],level:["层级","Level"],packs:["模块分区","Module ranges"],
+ recorded:["已登记","Recorded"],solid:["前提 / 检查","Premise / check"],soft:["引用 / 关联","Reference / link"],
+ note:["箭头从依据指向使用者。图中关联用于追溯，验收结论以原始证据为准。","Arrows run from evidence to consumers. Follow links for context and review the original evidence before acceptance."],
+ imported:["接管档案 · 只展示登记的关系，没有运行验证程序或 Lean 内核。","Imported snapshot · Links reflect the catalog. No verification program or Lean kernel was run."],
+ choose:["选中模块查看关系，双击或滚轮放大","Select a module, double-click or scroll to zoom"],
+ choosePack:["选择分区逐层放大","Select a range to zoom in"],sample:["圆点为比例抽样","Dots show proportions"],
+ range:["分区","Range"],group:["模块","Module"],open:["展开模块 →","Explore module →"],drill:["展开分区 →","Explore range →"],
+ ahead:["直接上游","Inputs"],after:["直接下游","Consumers"],unlinked:["本层没有跨组连线","No links across these groups"],
+ all:["查看全部","Show all"],list:["条目目录","Entry list"],hint:["只画本页条目之间的关系，选择条目可跨模块追溯","Only links on this page are drawn. Select an entry to trace across modules."],
+ prev:["上一页","Previous"],next:["下一页","Next"],direct:["直接前提","Direct inputs"],children:["直接使用者","Direct consumers"],
+ up:["全部上游","All upstream"],down:["下游影响","All downstream"],parents:["直接前提","Direct inputs"],current:["当前条目","Selected entry"],
+ follow:["选择相邻条目继续追溯","Select a neighbor to continue tracing"],none:["没有已登记项","None recorded"],
+ inspect:["打开详情 ↗","Open details ↗"],return:["← 回到地图","← Map"],source:["原始材料","Source"],preview:["查看材料","Preview"],report:["功能报告 ↗","Feature report ↗"],
+ provenance:["关系追踪","Trace links"],blueprint:["新蓝图尚未导入复验回执。","No verification receipt loaded for this blueprint."],
+ reuse:["依据指定回执核对复用资格。","Reuse was evaluated against the selected receipt."],
+ search:["搜索结果","Search results"],empty:["没有匹配条目","No matches"],reset:["回到选中项","Selection"],waiting:["读取中…","Loading…"],
+ short:["最短关联路径","Shortest link path"],steps:["步","steps"],noIndex:["本页只含全景。运行 python atlas.py serve <地图目录>，用终端给出的本机地址打开完整索引。","Overview only. Run python atlas.py serve <map directory> and open the local URL printed in the terminal."],
+ error:["无法读取这条记录，请检查索引版本或链接。","Could not load this record. Check the index version or link."],
+ adopted:["沿用前提","Adopted"],historical:["历史资料","Historical"],reused:["证据复用","Reused"],computed:["计算材料","Computed"],
+ assumption:["模型假设","Assumption"],given:["既定条件","Given"],derived:["推导","Derived"],measured:["样本实测","Measured"],failed:["存在反例","Refuted"],
+ blocked:["前提未满足","Blocked"],unverified:["未验证","Unverified"],pending:["待处理","Pending"],uses:["引用","Uses"],checks:["验收项","Checks"],
+ needs:["前提","Premise"],implements:["实现","Implements"],calls:["调用","Calls"],input:["输入","Input"],environment:["环境","Environment"],candidate:["待核实","Tentative"],
+ first:["主结论","Main claim"],view:["浏览条目","Browse entries"],page:["页","Page"],missing:["未收录材料正文。","Source text was not included."],
+ limit:["显示主要关系与选中项连线","Strongest and selected links"],relations:["条跨组关系","cross-group links"]
+};
+const make=(p,t,x,c="")=>{const n=document.createElement(t);n.textContent=x;n.className=c;p.append(n);return n};
+const btn=(p,x,fn,c="btn")=>{const n=make(p,"button",x,c);n.onclick=fn;return n};
+const svg=(p,t,o)=>{const n=document.createElementNS("http://www.w3.org/2000/svg",t);for(const [k,v] of Object.entries(o))n.setAttribute(k,v);p.append(n);return n};
+const sum=rows=>rows.reduce((n,r)=>n+r[2],0), count=n=>n.toLocaleString("en-US"), issue=s=>["failed","blocked","pending","unverified"].includes(s);
+const offline=D.indexed&&location.protocol==="file:", db=new Map(),up=new Map(),down=new Map(),catalog=new Map(),tr=new Map();
+function add(m,k,item){if(!m.has(k))m.set(k,[]);m.get(k).push(item)}
+if(!D.indexed){
+ for(const row of D.nodes)db.set(row[0],row);
+ for(const [a,b,k] of D.edges){add(up,b,[a,k]);add(down,a,[b,k])}
+ for(const [id,l,t,s] of D.labels)tr.set(id+l,[t,s]);
+ for(const x of [D.top,...Object.values(D.tiles)])if(x.step===1)for(const g of x.groups)catalog.set(g[0],g[3])
+}
+let lang="zh", S, epoch=0, draw=null;
+const colors=["#138574","#cd8528","#4968d8","#92a1b9"];
+const T=k=>Object.hasOwn(words,k)?words[k][Number(lang==="en")]:k;
+const groupName=g=>D.groupNames[g]?.[lang]||g;
+const label=g=>S.step>1?"#"+count(g[3]+1)+" – "+count(g[3]+g[4]):groupName(g[0]);
+function localized(r){
+ const v=tr.get(r[0]+lang);
+ if(!v)return r;
+ const n=[...r];n[2]=v[0];n[4]=v[1];return n
+}
+function tag(p,s){return make(p,"span",T(s),"tag "+(s==="failed"?"bad":issue(s)?"wait":["measured","reused"].includes(s)?"good":["adopted","historical"].includes(s)?"old":""))}
+async function ask(op,key="",offset=0,group="",issues=0){
+ if(D.indexed){
+   if(offline)throw Error(T("noIndex"));
+   const r=await fetch("/query?"+new URLSearchParams({op,key,offset,group,issues,lang,compact:1}));
+   if(!r.ok)throw Error(T("error"));return r.json()
+ }
+ if(op==="tile")return D.tiles[key+"/"+offset];
+ if(op==="position")return D.nodes.filter(r=>r[1]===key&&r[0]<group).length;
+ if(op==="locate")return [catalog.get(key)];
+ if(op==="source")return Object.hasOwn(D.sources,key)?D.sources[key]:null;
+ if(op==="get")return db.has(key)?localized(db.get(key)):null;
+ if(op==="window"){
+   const rows=D.nodes.filter(x=>x[1]===key).slice(offset,offset+D.window+1).map(localized);
+   const ids=new Set(rows.slice(0,D.window).map(x=>x[0]));
+   return {rows,edges:D.edges.filter(([a,b])=>ids.has(a)&&ids.has(b))}
+ }
+ if(op==="route"){
+   const from=new Map([[group,null]]),queue=[group];
+   for(const k of queue){
+     if(from.has(key))break;
+     for(const [p] of up.get(k)||[])if(!from.has(p)){from.set(p,k);queue.push(p)}
+   }
+   const ids=[];if(!from.has(key))return null;
+   for(let k=key;k!==null;k=from.get(k))ids.push(k);
+   return {ids:ids.slice(0,20),length:ids.length}
+ }
+ let rows=[];
+ if(op==="search"){
+   const text=key.toLowerCase();
+   for(const [id,r] of db){
+     if((group&&group!==r[1])||(issues&&!issue(r[3])))continue;
+     if(db.has(key)?id===key:[...r,...(tr.get(id+"zh")||[]),...(tr.get(id+"en")||[])].join(" ").toLowerCase().includes(text))rows.push(r);
+   }
+ }else{
+   const side=["up","parents"].includes(op)?up:down;
+   if(op==="parents"||op==="children")rows=(side.get(key)||[]).map(([id,t])=>[...db.get(id),t]);
+   else{const seen=new Set([key]),queue=[key];for(const id of queue)for(const [k] of side.get(id)||[])if(!seen.has(k)){seen.add(k);queue.push(k);rows.push(db.get(k))}}
+ }
+ return rows.slice(offset,offset+D.page+1).map(localized)
+}
+function fail(e){$("notice").textContent=e.message||T("error");$("notice").hidden=false}
+window.addEventListener("unhandledrejection",e=>fail(e.reason));
+function url(state){
+ const fields={lang,view:state.view,id:state.id,at:state.at,step:state.step,offset:state.offset};
+ if(state.group)fields.group=state.group;
+ if(state.path?.length>1){fields.start=state.path.ids[0];fields.end=state.end}
+ return "#"+new URLSearchParams(fields)
+}
+function decode(){
+ const p=new URLSearchParams(location.hash.slice(1));
+ lang=p.get("lang")==="en"?"en":"zh";
+ const at=Number(p.get("at")??D.home),step=Number(p.get("step")||D.top.step);
+ return {view:["module","focus","entry"].includes(p.get("view"))?p.get("view"):"overview",
+         id:p.get("id")||D.key,at:Number.isInteger(at)&&at>=0&&at<D.groupCount?at:D.home,
+         step:Number.isInteger(step)&&step>0&&step<=D.top.step?step:D.top.step,offset:Math.max(0,Number.parseInt(p.get("offset"))||0),
+         group:p.get("group")||"",start:p.get("start"),end:p.get("end")}
+}
+let depth=history.state?.ek||0;
+function go(change,replace=false){
+ if(offline)return;
+ const state={...S,path:null,start:null,end:null,filters:null,...change};
+ if(!replace)depth++;
+ history[replace?"replaceState":"pushState"]({ek:depth},"",url(state));
+ render(state)
+}
+function link(p,text,change,cls="btn"){
+ const el=make(p,"a",text,cls);el.href=url({...S,path:null,...change});
+ el.onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();go(change)}};
+ return el
+}
+function select(id,path=null,end=null){go({view:"focus",id,path,end,offset:0})}
+function back(){
+ if(depth>0)history.back();
+ else if(S.view==="entry")select(S.id);
+ else zoom(-1)
+}
+function overview(){go({view:"overview",step:D.top.step,offset:0})}
+async function enterModule(at,group){
+ const token=epoch, id=S.id;
+ const node=await ask("get",id);
+ if(token!==epoch)return;
+ const index=node?.[1]===group?await ask("position",group,0,id):0;
+ if(token===epoch)go({view:"module",at,group,offset:Math.floor(index/D.window)*D.window})
+}
+function zoom(delta,at=S.at){
+ if(delta<0){
+   if(S.view==="entry")return select(S.id);
+   if(S.view==="focus")return enterModule(S.at,S.group);
+   return go({view:"overview",step:S.view==="module"?1:Math.min(D.top.step,S.step*D.fan)})
+ }
+ if(S.view==="overview"&&S.step>1)return go({step:S.step/D.fan,at});
+ if(S.view==="overview")return enterModule(at,S.tile.groups.find(g=>g[3]===at)[0]);
+ if(S.view==="module")return select(S.id);
+ if(S.view==="focus")go({view:"entry"})
+}
+function bar(){
+ document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+ document.querySelectorAll("[data-t]").forEach(n=>n.textContent=T(n.dataset.t));
+ $("title").textContent=D.title[lang]||T("title");document.title=$("title").textContent+" · EngKit";
+ $("term").placeholder=T("term");$("term").setAttribute("aria-label",T("term"));
+ $("lang").textContent=lang==="zh"?"EN":"中文";
+ $("archive").hidden=D.imported||D.indexed||!D.archive;
+ $("stats").textContent=[[D.groupCount,"modules"],[D.total,"items"],[D.count,"links"]].map(([n,k])=>count(n)+" "+T(k)).join("　·　")+"　/　"+T(D.indexed?"local":"offline");
+ $("issues").textContent=T("issues")+" "+count(D.issues);
+ $("note").textContent=T(D.imported?"imported":"note");
+ for(const k of ["overview","module","focus"])$(k).setAttribute("aria-pressed",String(S.view===k));
+ for(const k of ["in","out"]){$(k).setAttribute("aria-label",T(k));$(k).title=T(k)}
+ const far=S.view==="overview"&&S.step===D.top.step;
+ $("focus").disabled=$("module").disabled=false;$("out").disabled=far;$("back").disabled=far&&!depth;
+ const max=Math.round(Math.log(D.top.step)/Math.log(D.fan))+3;
+ const current=S.view==="overview"?max-2-Math.round(Math.log(S.step)/Math.log(D.fan)):max-(S.view==="module"?1:0);
+ $("level").textContent=current+" / "+max;
+ $("workspace").hidden=$("hero").hidden=S.view==="entry";$("reader").hidden=S.view!=="entry";
+ $("legend").replaceChildren();
+ $("issues").hidden=!D.issues;
+ if(D.legend?.length&&S.view==="overview"){
+   D.legend.forEach((names,i)=>{
+     const line=make($("legend"),"span","","line");
+     make(line,"i","","dot").style.background=colors[i];
+     make(line,"span",names[Number(lang==="en")])
+   });
+   make($("legend"),"span",T("soft"));return
+ }
+ for(const [k,c] of [["recorded","dot"],["issues","dot issue"],["solid","wire"],["soft","wire soft"]]){
+   const line=make($("legend"),"span","","line");make(line,"i","",c);make(line,"span",T(k))
+ }
+}
+function page(p,offset,n,more,fn){
+ if(!more&&!offset)return;
+ const box=make(p,"div","","actions");
+ btn(box,"‹ "+T("prev"),()=>fn(offset-n)).disabled=!offset;
+ make(box,"small",Math.floor(offset/n)+1);
+ btn(box,T("next")+" ›",()=>fn(offset+n)).disabled=!more
+}
+
+function result(p,r,fn){
+ const b=btn(p,"",fn,"entry"),head=make(b,"div","","bar");
+ make(head,"span",r[0],"mono");tag(head,r[3]);make(b,"b",r[2]);make(b,"small",groupName(r[1])+(r[6]?" · "+T(r[6]):""))
+}
+async function list(op,key="",offset=0,group="",issues=0){
+ if(S.view==="entry"){go({view:"focus",list:[op,key,offset,group,issues]});return}
+ const filters=[op,key,offset,group,issues];
+ const token=++epoch;
+ const rows=await ask(op,key,offset,group,issues);if(token!==epoch)return;
+ S.filters=filters;
+ aside.replaceChildren();aside.scrollTop=0;
+ const p=make(aside,"div","","pad"),top=make(p,"div","","bar");
+ make(top,"b",issues?T("issues"):group?groupName(group):T(op));
+ btn(top,T("reset"),()=>{S.filters=null;render(S)},"pill");
+ if(key)make(p,"p",key,"mono");
+ if(!rows.length)make(p,"p",T("empty"));
+ page(p,offset,D.page,rows.length>D.page,i=>list(op,key,i,group,issues));
+ for(const r of rows.slice(0,D.page))result(aside,r,async()=>{
+   let path=null,end=null;
+   if(op==="up"||op==="down"){
+     end=op==="up"?key:r[0];
+     path=await ask("route",op==="up"?r[0]:key,0,end);
+     if(token!==epoch)return
+   }
+   select(r[0],path,end)
+ });
+ if(innerWidth<=1020)aside.scrollIntoView({block:"nearest"})
+}
+function connect(pairs,parts,chosen,round){
+ const view=$("wires"),bounds=$("scene").getBoundingClientRect();
+ view.replaceChildren();
+ const thin=round&&bounds.width<480;
+ const dense=pairs.length>32;
+ const strongPairs=new Set([...pairs].sort((x,y)=>y[2]-x[2]).slice(0,thin?6:14).map(r=>JSON.stringify(r.slice(0,2))));
+ for(const [a,b,n,strong] of [...pairs].sort((x,y)=>Number(x.slice(0,2).includes(chosen))-Number(y.slice(0,2).includes(chosen)))){
+   const hot=a===chosen||b===chosen,left=parts.get(a),right=parts.get(b);
+   if(!left||!right||a===b||(!hot&&(thin||dense)&&!strongPairs.has(JSON.stringify([a,b]))))continue;
+   const u=left.getBoundingClientRect(),v=right.getBoundingClientRect();
+   let x=u.left+u.width/2-bounds.x,y=u.top+u.height/2-bounds.y,X=v.left+v.width/2-bounds.x,Y=v.top+v.height/2-bounds.y;
+   const len=Math.hypot(X-x,Y-y);if(!len)continue;
+   const dx=(X-x)/len,dy=(Y-y)/len;
+   const gap=r=>round?r.width/2+4:Math.min(r.width/(2*Math.abs(dx)),r.height/(2*Math.abs(dy)))+3;
+   let bend=(len>bounds.width*.42?.16:.055)*len;
+   if(Math.abs(dx)<.1)bend=Math.min(round?119:70,len*.38)*(x<bounds.width/2?1:-1)*dy;
+   else if(Math.abs(dy)<.1&&len>bounds.width*.38)bend=Math.min(round?122:80,len*.33)*(y<bounds.height/2?-1:1)*dx;
+   else if(!round)bend=0;
+   const a1=gap(u),a2=gap(v);x+=a1*dx;y+=a1*dy;X-=a2*dx;Y-=a2*dy;
+   const m=(x+X)/2-dy*bend,h=(y+Y)/2+dx*bend,color=hot?"#3e60cf":"#a5b5ce";
+   svg(view,"path",{d:"M"+x+" "+y+" Q"+m+" "+h+" "+X+" "+Y,stroke:color,fill:"none",
+        "stroke-width":(hot?2:1.2)+Math.min(1.2,Math.log10(n)*.35),"stroke-dasharray":strong?"none":"5 4",opacity:hot?1:dense?.64:1});
+   svg(view,"path",{d:"M-7 -4 L1 0 L-7 4 Z",fill:color,transform:"translate("+X+" "+Y+") rotate("+Math.atan2(Y-h,X-m)*180/Math.PI+")"})
+ }
+}
+function positions(keys,pairs,round){
+ const width=layer.clientWidth, tiny=width<440;
+ const ids=new Set(keys), order=[];
+ // Peel acyclic layers. Cyclic imports use stable catalog order for the unresolved remainder.
+ while(ids.size){
+   const found=[...ids].filter(k=>!pairs.some(([a,b])=>b===k&&ids.has(a)&&a!==b));
+   if(!found.length){order.push(...ids);break}
+   for(const k of found){ids.delete(k);order.push(k)}
+ }
+ const cols=Math.min(keys.length,Math.max(2,Math.min(width<620?3:width<1040?4:5,Math.ceil(keys.length/3)+Number(keys.length<=6))));
+ const cell=width/cols, rows=Math.ceil(keys.length/cols);
+ const height=Math.max(width<620?330:410,rows*(round?(tiny?117:148):110));
+ layer.style.height=height+"px";
+ const out=new Map();
+ for(let i=0;i<cols;i++){
+   const first=Math.round(i*keys.length/cols),last=Math.round((i+1)*keys.length/cols);
+   for(let j=first;j<last;j++){
+     const pos=(j-first+.5)/(last-first);
+     out.set(order[j],{x:(i+.5)*cell,y:pos*height,w:cell,h:height/(last-first)})
+   }
+ }
+ return out
+}
+function move(b,p,max){
+ b.style.left=p.x+"px";b.style.top=p.y+"px";b.style.maxWidth=max+"px"
+}
+function overviewGraph(){
+ const {groups,pairs}=S.tile;
+ layer.replaceChildren();
+ const loc=positions(groups.map(g=>g[3]),pairs,true),parts=new Map();
+ const width=layer.clientWidth, free=width>720&&S.step===1&&groups.every(g=>Array.isArray(D.layout?.[g[0]]));
+ if(free)layer.style.height="488px";
+ for(const g of groups){
+   const [,n,bad,i]=g,on=i===S.chosen,p=loc.get(i);
+   if(free){
+     const [x,y]=D.layout[g[0]];
+     Object.assign(p,{x:x*width,y:y*488,w:width*.2,h:165})
+   }
+   const name=label(g),b=btn(layer,"",()=>{
+     if(i!==S.chosen)go({at:i},true)
+   },"cluster");
+   b.dataset.at=i;b.ondblclick=()=>zoom(1,i);
+   b.onkeydown=e=>{if(e.key==="Enter"&&on)zoom(1,i)};
+   move(b,p,p.w-9);
+   b.setAttribute("aria-pressed",String(on));b.title=name+" · "+count(n)+" "+T("items");
+   const w=Math.floor(free?Math.min(156,width*.177,38+Math.sqrt(n)*10):Math.min(p.w*.65,p.h-51,142,58+Math.log2(n+1)*11)),c=w/2;
+   const dotCount=Math.min(180,n),radius=Math.min(6,(c-7)/Math.sqrt(dotCount)*.66);
+   const icon=svg(b,"svg",{width:w,height:w,"aria-hidden":"true"});
+   parts.set(i,icon);
+   svg(icon,"circle",{cx:c,cy:c,r:c-1,fill:on?"#edf2ff":"#fff",stroke:on?"#3458ce":"#c1cfe6","stroke-width":on?2.3:1.3});
+   if(on)svg(icon,"circle",{cx:c,cy:c,r:c+3,fill:"none",stroke:"#dae4ff","stroke-width":3});
+   const warn=bad?Math.max(1,Math.round(bad*dotCount/n)):0;
+   const samples=D.kinds&&S.step===1&&n===dotCount?D.nodes.filter(r=>r[1]===g[0]):[];
+   for(let j=0;j<dotCount;j++){
+     const a=j*2.399963,d=(c-radius-7)*Math.sqrt(j/dotCount);
+     const item=samples[j],color=colors[D.kinds?.[item?.[0]]]||(j<warn?"#df872d":on?"#324fcc":"#5676d9");
+     const dot=svg(icon,"circle",{cx:c+Math.cos(a)*d,cy:c+Math.sin(a)*d,r:radius,fill:color});
+     if(item){
+       svg(dot,"title",{}).textContent=localized(item)[2];
+       dot.onclick=e=>{if(e.pointerType==="touch")return;e.stopPropagation();select(item[0])}
+     }
+   }
+   if(n===1)svg(icon,"circle",{cx:c,cy:c,r:12,fill:"none",stroke:warn?"#f4ca92":"#bbcbee","stroke-width":1.4});
+   const title=make(b,"span",name);make(title,"em",count(n))
+ }
+ connect(pairs,parts,S.chosen,true)
+}
+function clusterPanel(){
+ const {groups,pairs}=S.tile, g=groups.find(x=>x[3]===S.chosen),pack=S.step>1;
+ const p=make(aside,"div","","pad"),top=make(p,"div","","bar");
+ make(top,"span",T(pack?"range":"group")+"  /  "+(g[3]+1),"mono");
+ if(g[2])make(top,"span",T("issues")+" "+count(g[2]),"tag wait");
+ make(p,"h2",label(g));const info=make(p,"div","","info");
+ const related=pairs.filter(([a,b])=>a===S.chosen||b===S.chosen);
+ for(const [v,k] of [[g[1],"items"],pack?[g[4],"modules"]:[sum(related),"relations"]]){
+   const cell=make(info,"div","");make(cell,"strong",count(v));make(cell,"small",T(k))
+ }
+ btn(p,T(pack?"drill":"open"),()=>zoom(1),"btn main wide");
+ if(!pack)btn(p,T("list"),()=>list("search","",0,g[0]),"btn wide");
+ for(const [title,idx] of [["ahead",1],["after",0]]){
+   const rows=related.filter(x=>x[idx]===S.chosen).sort((x,y)=>y[2]-x[2]);
+   if(!rows.length)continue;
+   make(p,"h3",T(title));const chips=make(p,"div","","chips");
+   for(const pair of rows){
+     const other=groups.find(x=>x[3]===pair[1-idx]);
+     btn(chips,label(other)+" · "+count(pair[2]),()=>go({at:other[3]},true),"pill")
+   }
+ }
+ if(!related.length)make(p,"p",T("unlinked"));
+}
+function moduleGraph(){
+ layer.replaceChildren();
+ const {rows,edges}=S.window, parts=new Map(),items=rows.slice(0,D.window);
+ const pairs=edges.map(([a,b,k])=>[a,b,1,["needs","checks"].includes(k)]);
+ const loc=positions(items.map(r=>r[0]),pairs,false);
+ for(const r of items){
+   const p=loc.get(r[0]),b=btn(layer,"",()=>select(r[0]),"node mini");
+   b.title=r[0]+" · "+r[2];b.dataset.id=r[0];b.setAttribute("aria-pressed",String(r[0]===S.id));
+   move(b,p,p.w*.79);b.style.width=Math.min(p.w*.79,220)+"px";
+   const code=make(b,"span","","mono");make(code,"i","","dot"+(issue(r[3])?" issue":""));code.append(r[0]);
+   make(b,"b",r[2]);parts.set(r[0],b)
+ }
+ connect(pairs,parts,S.id,false)
+}
+function pathGraph(){
+ layer.replaceChildren();layer.style.height="auto";
+ const cols=make(layer,"div","","cols"),parts=new Map(),pairs=[];
+ for(const [title,cls,items] of [["direct","parent",S.parents],["current","active",[S.node]],["children","child",S.children]]){
+   const col=make(cols,"div","","col");make(col,"small",T(title));
+   if(!items.length)make(col,"small",T("none"));
+   for(const [j,r] of items.slice(0,3).entries()){
+     const b=btn(col,"",()=>cls==="active"?zoom(1):select(r[0]),"node "+cls);
+     b.dataset.id=r[0];const key=cls==="active"?cls:cls+j;parts.set(key,b);
+     if(cls!=="active")pairs.push([...(cls==="parent"?[key,"active"]:["active",key]),1,["needs","checks"].includes(r[6])]);
+     make(b,"span",r[0],"mono");make(b,"b",r[2]);tag(b,r[3]);if(r[6])make(b,"div",T(r[6]),"meta")
+   }
+   if(items.length>3)btn(col,T("all"),()=>list(cls==="parent"?"parents":"children",S.id))
+ }
+ if(innerWidth>720)connect(pairs,parts,"active",false);else $("wires").replaceChildren()
+}
+function detail(p,full){
+ const r=S.node;
+ const top=make(p,"div","","bar");
+ if(full)link(top,T("return"),{view:"focus"});
+ make(top,"span",r[0],"mono");tag(top,r[3]);
+ make(p,full?"h1":"h2",r[2]);make(p,"p",r[4]);
+ if(r[0].startsWith("BP.")||r[0].startsWith("JOB."))make(p,"p",T(D.receipt?"reuse":"blueprint"),"meta");
+ if(!full)link(p,T("inspect"),{view:"entry"},"btn main wide");
+ make(p,"h3",T("provenance"));
+ const actions=make(p,"div","","actions");
+ btn(actions,T("up"),()=>list("up",r[0])).disabled=!S.parents.length;
+ btn(actions,T("down"),()=>list("down",r[0])).disabled=!S.children.length;
+ for(const [k,items] of [["parents",S.parents],["children",S.children]]){
+    if(!items.length)continue;
+    make(p,"h3",T(k));const chips=make(p,"div","",full?"":"chips");
+    for(const n of items.slice(0,full?D.page:3)){
+      if(full)link(chips,n[0]+" · "+T(n[6])+" · "+n[2],{view:"entry",id:n[0]},"entry");
+      else btn(chips,T(n[6])+" · "+n[2],()=>select(n[0]),"pill")
+    }
+    if(items.length>(full?D.page:3))btn(chips,T("all")+" ›",()=>list(k,r[0]),"pill")
+ }
+ if(r[5]){
+   make(p,"h3",T("source"));make(p,"div",r[5],"path mono");
+   const options=make(p,"div","","actions");
+   if(!D.imported&&D.hasSources&&(D.indexed||Object.hasOwn(D.sources,r[5])))btn(options,T("preview"),async()=>{
+     $("file").textContent=r[5];$("code").textContent=await ask("source",r[5])||T("missing");$("dialog").showModal()
+   });
+   if(!D.indexed&&!D.imported&&/^verification\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.[a-zA-Z0-9]+$/.test(r[5])&&!r[5].startsWith("verification/blueprint/")){
+     const a=make(options,"a",T("report"),"btn");a.href="../"+r[5].split("/")[1]+"/index.html"
+   }
+ }
+}
+function showPath(path){
+ const p=$("route");p.replaceChildren();p.hidden=!path||!path.ids||path.length<2;
+ if(p.hidden)return;
+ make(p,"small",T("short")+" · "+count(path.length-1)+" "+T("steps"));
+ const chips=make(p,"div","","chips");
+ for(const [j,id] of path.ids.entries()){
+   if(j)make(chips,"span","→");
+   btn(chips,id,()=>select(id,path,S.end),id===S.id?"btn main":"pill")
+ }
+ if(path.length>path.ids.length)make(chips,"span","…");
+ btn(chips,T("close"),()=>showPath(null),"pill")
+}
+async function render(state){
+ const token=++epoch;S=state;draw=null;
+ if(S.view!=="entry")$("reader").replaceChildren();
+ if(offline){S.view="overview";S.step=D.top.step;S.at=D.home}
+ const v=S.view,ctx=$("context"),caption=$("caption");
+ $("notice").hidden=true;bar();
+ if(v==="overview"){
+   const base=Math.floor(S.at/(D.fan*S.step))*D.fan*S.step;
+   const tile=S.step===D.top.step?D.top:await ask("tile",S.step,base);
+   if(token!==epoch)return;
+   if(!tile?.groups.length)throw Error(T("error"));
+   S.tile=tile;S.chosen=Math.floor(S.at/S.step)*S.step;
+   const row=tile.groups.find(g=>g[3]===S.chosen);
+   if(!row)throw Error(T("error"));
+   S.group=row[0];$("focus").disabled=S.step>1;$("module").disabled=S.step>1
+ }else if(v==="module"){
+   const block=await ask("window",S.group,S.offset);
+   if(token!==epoch)return;
+   if(!block.rows.length)throw Error(T("error"));
+   S.window=block;
+   if(!block.rows.slice(0,D.window).some(r=>r[0]===S.id))S.id=block.rows[0][0]
+ }else{
+   const id=S.id;
+   const [node,parents,children,path]=await Promise.all([ask("get",id),ask("parents",id),ask("children",id),
+     S.start&&S.end?ask("route",S.start,0,S.end):Promise.resolve(S.path)]);
+   if(token!==epoch)return;
+   if(!node)throw Error(T("error"));
+   const loc=await ask("locate",node[1]);if(token!==epoch)return;
+   Object.assign(S,{node,parents,children,group:node[1],at:loc[0],step:1,path});
+ }
+ if(v==="entry"){
+   const r=$("reader");r.replaceChildren();detail(r,true);document.title=S.node[2]+" · EngKit";window.scrollTo(0,0);return
+ }
+ showPath(v==="focus"?S.path:null);
+ for(const p of [aside,ctx,caption,layer,$("wires")])p.replaceChildren();
+ aside.scrollTop=0;
+ if(v==="overview"){
+   make(ctx,"span",T(S.step>1?"packs":"overview")+"  /  "+label(S.tile.groups.find(g=>g[3]===S.chosen)));
+   make(ctx,"span",count(sum(S.tile.pairs))+" "+T("relations"));
+   make(caption,"span",T(S.step>1?"choosePack":"choose"));
+   if(S.tile.groups.some(g=>g[1]>180))make(caption,"span",T("sample"));
+   if(S.tile.pairs.length>32)make(caption,"span",T("limit"));
+   clusterPanel();draw=overviewGraph
+ }else if(v==="module"){
+   const rows=S.window.rows;
+   make(ctx,"b",groupName(S.group)+"　/　"+(S.offset+1)+"–"+(S.offset+Math.min(rows.length,D.window)));
+   page(ctx,S.offset,D.window,rows.length>D.window,i=>go({offset:i}));
+   make(caption,"span",T("hint"));
+   const p=make(aside,"div","","pad");make(p,"h2",groupName(S.group));btn(p,T("all"),()=>list("search","",0,S.group),"btn wide");
+   for(const r of rows.slice(0,D.window))result(aside,r,()=>select(r[0]));draw=moduleGraph
+ }else{
+   make(ctx,"span",groupName(S.group)+"　/　"+S.id);make(caption,"span",T("follow"));
+   detail(make(aside,"div","","pad"),false);draw=pathGraph
+ }
+ draw();
+ if(offline){
+   fail(Error(T("noIndex")));document.querySelectorAll("button:not(#lang),input").forEach(n=>n.disabled=true)
+ }
+ if(S.list||S.filters){const opts=S.list||S.filters;S.list=null;list(...opts)}
+}
+$("lang").onclick=()=>{lang=lang==="zh"?"en":"zh";history.replaceState({ek:depth},"",url(S));render(S)};
+$("search").onsubmit=e=>{e.preventDefault();list("search",$("term").value.trim())};
+$("close").onclick=()=>$("dialog").close();
+$("overview").onclick=overview;
+$("module").onclick=()=>S.view==="overview"?zoom(1):enterModule(S.at,S.group);
+$("focus").onclick=async()=>{
+ if(S.view==="overview"){
+   const token=epoch,rows=await ask("window",S.group);
+   if(token!==epoch||!rows.rows.length)return;
+   return select(rows.rows.some(r=>r[0]===S.id)?S.id:rows.rows[0][0])
+ }
+ select(S.id)
+};
+$("out").onclick=()=>zoom(-1);$("in").onclick=()=>zoom(1);
+$("back").onclick=back;$("issues").onclick=()=>list("search","",0,"",1);
+$("home").onclick=()=>select(D.key);
+document.onkeydown=e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("term").focus();$("term").select();return}
+ if(e.target.tagName==="INPUT"||e.ctrlKey||e.metaKey||e.altKey||$("dialog").open)return;
+ if(e.key==="+"||e.key==="=")zoom(1);
+ if(e.key==="-"&&!$("out").disabled)zoom(-1);
+ if(e.key==="Escape")back()
+};
+let lastZoom=0;
+board.addEventListener("wheel",e=>{
+ if(e.ctrlKey||e.metaKey||offline||!draw||Math.abs(e.deltaY)<8)return;
+ if(e.deltaY>0&&$("out").disabled)return;
+ e.preventDefault();
+ if(performance.now()-lastZoom<360)return;
+ lastZoom=performance.now();
+ const g=e.target.closest("[data-at]"),n=e.target.closest(".mini");
+ if(e.deltaY<0&&n)select(n.dataset.id);
+ else zoom(e.deltaY<0?1:-1,g?Number(g.dataset.at):S.at)
+},{passive:false});
+let width=0;
+new ResizeObserver(()=>{if(width!==board.clientWidth){width=board.clientWidth;if(draw&&width)draw()}}).observe(board);
+window.onpopstate=()=>{
+ depth=history.state?.ek||0;
+ const preference=lang,state=decode();
+ if(lang!==preference){
+   lang=preference;
+   const hash=new URLSearchParams(location.hash.slice(1));hash.set("lang",lang);
+   history.replaceState({ek:depth},"","#"+hash)
+ }
+ render(state)
+};
+render(decode());
+</script>
+</body></html>

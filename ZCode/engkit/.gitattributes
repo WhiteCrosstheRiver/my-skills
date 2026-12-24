@@ -1,0 +1,2 @@
+# Frozen evidence is verified byte for byte, including mixed line endings.
+engkit-verify/example/verification/history/** -text

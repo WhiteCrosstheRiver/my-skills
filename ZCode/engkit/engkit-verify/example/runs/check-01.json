@@ -1,0 +1,23 @@
+{
+  "name": "rc-check",
+  "ncore": 1,
+  "ngpus": 0,
+  "gpu_ids": [],
+  "task": "T1",
+  "run_id": "check-01",
+  "cpu_ids": [
+    0
+  ],
+  "state": "finished",
+  "started": "2026-12-19T19:07:40.044+00:00",
+  "cpu_unit": "logical",
+  "cpu_model": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "system": "Windows",
+  "gpu_utilization": null,
+  "command_digest": "7f1ce3e2af85ab9f7420ca5345cd92ca22021c0bb1eeb768c3a3d8f7f70cc6a0",
+  "pid": 69372,
+  "exit": 0,
+  "wall_s": 0.7835688,
+  "cpu_s": 0.375,
+  "ended": "2026-12-19T19:07:41.336+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "rc-solve",
+  "ncore": 1,
+  "ngpus": 0,
+  "gpu_ids": [],
+  "task": "T0",
+  "run_id": "solve-01",
+  "cpu_ids": [
+    0
+  ],
+  "state": "finished",
+  "started": "2026-12-19T18:59:27.314+00:00",
+  "cpu_unit": "logical",
+  "cpu_model": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "system": "Windows",
+  "gpu_utilization": null,
+  "command_digest": "08a4f657c8ff368ce222a728c7acc4cc66a1fef04a9bcea009773eaea94e695b",
+  "pid": 44152,
+  "exit": 0,
+  "wall_s": 0.2989408,
+  "cpu_s": 0.203125,
+  "ended": "2026-12-19T18:59:28.036+00:00"
+}

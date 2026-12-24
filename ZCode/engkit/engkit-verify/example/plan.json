@@ -1,0 +1,163 @@
+{
+  "goal": "确定模拟器能否在理想放电算例中使用新的数值求解器",
+  "constraints": "仅做本地算例。参数与阈值冻结，禁止提交、发布或替代真实设备验证。",
+  "pool": {
+    "ncore": 1,
+    "ngpus": 0
+  },
+  "tasks": [
+    {
+      "id": "T0",
+      "name": "rc-solve",
+      "kind": "compute",
+      "ncore": 1,
+      "ngpus": 0,
+      "state": "done",
+      "goal": "在同一进程内依次求十组解析值与数值解",
+      "needs": [],
+      "reads": [
+        "verification/F-001/contract.json",
+        "verification/F-001/candidate.py",
+        "verification/F-001/reference.py"
+      ],
+      "writes": [
+        "verification/F-001/observations.json"
+      ],
+      "checks": [
+        "运行 run.py，产出十个配对结果与运行配置"
+      ],
+      "proof": {
+        "run": {
+          "name": "rc-solve",
+          "ncore": 1,
+          "ngpus": 0,
+          "gpu_ids": [],
+          "task": "T0",
+          "run_id": "solve-02",
+          "cpu_ids": [
+            0
+          ],
+          "state": "finished",
+          "started": "2026-12-19T19:04:27.810+00:00",
+          "cpu_unit": "logical",
+          "cpu_model": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+          "system": "Windows",
+          "gpu_utilization": null,
+          "command_digest": "08a4f657c8ff368ce222a728c7acc4cc66a1fef04a9bcea009773eaea94e695b",
+          "pid": 65624,
+          "exit": 0,
+          "wall_s": 0.5074119,
+          "cpu_s": 0.21875,
+          "ended": "2026-12-19T19:04:28.670+00:00"
+        },
+        "revision": "27baa1afa64af99127a0efa03c866cc781d693623d67240b78c6d6aaf97082f1",
+        "results": [
+          {
+            "kind": "command",
+            "status": "pass",
+            "exit": 0,
+            "evidence": "verification/F-001/observations.json, 10 sample pairs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T1",
+      "name": "rc-check",
+      "kind": "compute",
+      "ncore": 1,
+      "ngpus": 0,
+      "state": "audit",
+      "goal": "检查十个采样点，给出可用范围",
+      "needs": [
+        "T0"
+      ],
+      "reads": [
+        "architecture.md",
+        "features.md",
+        "verification/F-001"
+      ],
+      "writes": [],
+      "context": [
+        "features.md · F-001",
+        "architecture.md · M1–M3",
+        "verification/F-001/derivation.md"
+      ],
+      "checks": [
+        "复核材料完整性与十个样本，evidence.py 返回 0"
+      ],
+      "audit_question": "本阶段是否只将求解器用于理想电路仿真，实物测量另行验证？",
+      "proof": {
+        "run": {
+          "name": "rc-check",
+          "ncore": 1,
+          "ngpus": 0,
+          "gpu_ids": [],
+          "task": "T1",
+          "run_id": "check-01",
+          "cpu_ids": [
+            0
+          ],
+          "state": "finished",
+          "started": "2026-12-19T19:07:40.044+00:00",
+          "cpu_unit": "logical",
+          "cpu_model": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+          "system": "Windows",
+          "gpu_utilization": null,
+          "command_digest": "7f1ce3e2af85ab9f7420ca5345cd92ca22021c0bb1eeb768c3a3d8f7f70cc6a0",
+          "pid": 69372,
+          "exit": 0,
+          "wall_s": 0.7835688,
+          "cpu_s": 0.375,
+          "ended": "2026-12-19T19:07:41.336+00:00"
+        },
+        "revision": "27baa1afa64af99127a0efa03c866cc781d693623d67240b78c6d6aaf97082f1",
+        "network": "ad9cd650326bb8cb2807bbf4fd6ad6cc54dba770d464af59a73802067958b029",
+        "results": [
+          {
+            "kind": "command",
+            "exit": 0,
+            "status": "pass",
+            "evidence": "evidence.py verification/F-001 · 10/10 samples within bounds, acceptance.md"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T2",
+      "name": "adoption-review",
+      "kind": "inspection",
+      "ncore": 1,
+      "ngpus": 0,
+      "state": "todo",
+      "goal": "按已批准的适用范围整理后续接入清单",
+      "needs": [
+        "T1"
+      ],
+      "reads": [
+        "features.md"
+      ],
+      "writes": [],
+      "checks": [
+        "每个接入点能对应获批范围和排除项"
+      ]
+    },
+    {
+      "id": "T3",
+      "name": "module-review",
+      "kind": "inspection",
+      "ncore": 1,
+      "ngpus": 0,
+      "state": "todo",
+      "goal": "核对模块入口",
+      "needs": [],
+      "reads": [
+        "architecture.md"
+      ],
+      "writes": [],
+      "checks": [
+        "每个模块对应可定位的源文件"
+      ]
+    }
+  ]
+}

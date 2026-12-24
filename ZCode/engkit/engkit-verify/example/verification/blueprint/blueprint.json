@@ -1,0 +1,88 @@
+{
+  "roadmap": {
+    "version": "1.1.1",
+    "revision": 1,
+    "major": "建立可复现的理想电路仿真",
+    "minor": "RK4 与解析路线独立对照",
+    "patch": "核实网格拒绝行为和长尾误差"
+  },
+  "scope": "仅限本例的 10 个时刻及声明的输入边界",
+  "environment": "CPython 3.13.9 / binary64 / decimal 50 / Windows x64 / CPU",
+  "targets": [
+    "F-001"
+  ],
+  "goal": "确认离散放电算例满足精度与输入约束",
+  "constraints": "拒绝漏测和超限。只写各自的本地结果，不进行性能推断。",
+  "pool": {
+    "ncore": 2,
+    "ngpus": 0
+  },
+  "host": {
+    "kind": "local"
+  },
+  "tasks": [
+    {
+      "id": "V-GRID",
+      "kind": "compute",
+      "name": "grid",
+      "goal": "检查初值与两种非法时间",
+      "reads": [
+        "verification/blueprint/check.py",
+        "verification/F-001/candidate.py"
+      ],
+      "writes": [
+        "verification/blueprint/grid.json"
+      ],
+      "needs": [],
+      "ncore": 1,
+      "ngpus": 0,
+      "estimate_s": 2,
+      "state": "todo",
+      "checks": [
+        "检查初值与两种非法时间"
+      ],
+      "cases": [
+        "start",
+        "negative",
+        "off-grid"
+      ],
+      "reuse": true
+    },
+    {
+      "id": "V-ERROR",
+      "kind": "compute",
+      "name": "accuracy",
+      "goal": "核对全部十个采样点的绝对与相对误差",
+      "reads": [
+        "verification/blueprint/check.py",
+        "verification/F-001/reference.py",
+        "verification/F-001/candidate.py",
+        "verification/F-001/contract.json"
+      ],
+      "writes": [
+        "verification/blueprint/accuracy.json"
+      ],
+      "needs": [],
+      "ncore": 1,
+      "ngpus": 0,
+      "estimate_s": 4,
+      "state": "todo",
+      "checks": [
+        "核对全部十个采样点的绝对与相对误差"
+      ],
+      "cases": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10"
+      ],
+      "reuse": true
+    }
+  ]
+}

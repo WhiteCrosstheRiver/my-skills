@@ -1,0 +1,25 @@
+{
+  "action": "record",
+  "actor": "EngKit demo",
+  "blockers": [],
+  "claim": "在给定的 10 个时刻，数值积分结果均应落在解析解的误差限以内。",
+  "failed": [
+    "S01"
+  ],
+  "feature": "F-001",
+  "id": "000000002-8b66ced9b61d",
+  "manifest": "193f6f899b9666e63aa4b5d2d9968739f79724b9320f738d82c41a2c4f3e027c",
+  "network": "ad9cd650326bb8cb2807bbf4fd6ad6cc54dba770d464af59a73802067958b029",
+  "previous": "000000001-cd57796be0af",
+  "prior": "000000001-cd57796be0af",
+  "reason": "演示反例。刻意让初始读数变成 5.01 V，S01 超限，后续 9 个采样点仍通过。",
+  "revision": "7664f98d14fd09954e16a39ed348489a00f24f62f343416b845c0510b918b344",
+  "run": "rc-fault",
+  "samples": 10,
+  "scope": "仅限理想电路仿真，初始电压 5 V，时间常数 1 秒。",
+  "status": "refuted",
+  "target": null,
+  "time": "2026-12-20T05:00:04+00:00",
+  "title": "RC 放电曲线",
+  "version": "v2.0.0"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "rc-solve",
+  "ncore": 1,
+  "ngpus": 0,
+  "gpu_ids": [],
+  "task": "T0",
+  "run_id": "rc-baseline",
+  "host": {
+    "kind": "local",
+    "hostname": "redacted",
+    "ip": "redacted",
+    "addresses": [],
+    "storage_root": "redacted",
+    "cwd": "redacted",
+    "logical_cpus": 32,
+    "physical_cores": 24,
+    "reserve_cores": 4,
+    "reserved_cpu_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "usable_ncore": 24
+  },
+  "cpu_ids": [
+    8
+  ],
+  "state": "finished",
+  "started": "2026-12-20T05:00:02.470+00:00",
+  "cpu_unit": "logical",
+  "cpu_model": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "system": "Windows",
+  "gpu_utilization": null,
+  "command_digest": "b19975ad34937eb2ea64ad0301ee258af112d4cc0900af5e253067165c1651e4",
+  "pid": 54112,
+  "exit": 0,
+  "wall_s": 0.2793675,
+  "cpu_s": 0.109375,
+  "ended": "2026-12-20T05:00:02.981+00:00"
+}

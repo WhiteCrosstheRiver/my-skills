@@ -1,0 +1,19 @@
+{
+  "id": "F-001",
+  "title": "理想放电算例",
+  "group": "功能",
+  "statement": "误差与输入边界均通过，必须包含 25 秒长尾。",
+  "scope": "仅支持指定离散样本。",
+  "source": "本轮数值算例与边界检查",
+  "basis": "checked",
+  "needs": [
+    "G-01",
+    "E-01"
+  ],
+  "checks": [
+    "V-ERROR"
+  ],
+  "materials": [
+    "verification/F-001/contract.json"
+  ]
+}

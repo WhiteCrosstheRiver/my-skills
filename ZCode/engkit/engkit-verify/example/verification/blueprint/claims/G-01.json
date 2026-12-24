@@ -1,0 +1,16 @@
+{
+  "id": "G-01",
+  "title": "输入边界",
+  "group": "接口",
+  "statement": "必须保留规定初值并拒绝负时间和网格外时间。",
+  "scope": "仅检验三个声明的样本。",
+  "source": "候选接口行为",
+  "basis": "checked",
+  "needs": [],
+  "checks": [
+    "V-GRID"
+  ],
+  "materials": [
+    "verification/F-001/candidate.py"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "goal": "优化数值求解器，保留原有精度和调用方式",
+  "constraints": "只用已分配的单机资源。先做等精度比较，不修改验收阈值。",
+  "host": {"kind": "local"},
+  "job_group": "solver",
+  "queue": {"workspace": ".", "work": ["T1", "T2", "T3"], "accept": ["T3"]},
+  "roadmap": {
+    "version": "1.1.1",
+    "revision": 1,
+    "major": "构建可复现的求解器基线",
+    "minor": "比较新旧求解路线的同精度性能",
+    "patch": "核对单位、边界与残差记录"
+  },
+  "pool": {
+    "ncore": 4,
+    "ngpus": 0
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "name": "solver-baseline",
+      "estimate_s": 600,
+      "kind": "compute",
+      "ncore": 2,
+      "ngpus": 0,
+      "state": "todo",
+      "goal": "复现原求解器基准并记录误差",
+      "needs": [],
+      "reads": [
+        "inputs"
+      ],
+      "writes": [
+        "src/solver.py",
+        "tests/test_solver.py"
+      ],
+      "checks": [
+        "运行指定的求解器基准并核对所有样本的残差与耗时"
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "solver-optimized",
+      "estimate_s": 900,
+      "kind": "compute",
+      "ncore": 2,
+      "ngpus": 0,
+      "state": "todo",
+      "goal": "保持精度，测量优化版本的运行代价",
+      "needs": [
+        "T1"
+      ],
+      "reads": [
+        "src/solver.py",
+        "inputs"
+      ],
+      "writes": [
+        "src/optimized.py"
+      ],
+      "checks": [
+        "同输入、硬件和预算下复核误差与耗时分布"
+      ]
+    },
+    {
+      "id": "T3",
+      "name": "units-review",
+      "estimate_s": 300,
+      "kind": "inspection",
+      "ncore": 1,
+      "ngpus": 0,
+      "state": "todo",
+      "goal": "核对输入单位和边界条件",
+      "needs": [],
+      "reads": [
+        "inputs"
+      ],
+      "writes": [],
+      "checks": [
+        "每一个输入都有单位和有效范围"
+      ]
+    }
+  ]
+}

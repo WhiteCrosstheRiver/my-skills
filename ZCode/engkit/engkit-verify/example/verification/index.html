@@ -1,0 +1,218 @@
+<!-- generated: engkit-archive -->
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>版本档案 · EngKit</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17233d;--soft:#61708b;--line:#dce3ef;--blue:#3653cd;--paper:#fff}
+body{margin:0;background:#f4f7fc;color:var(--ink);font:14px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif}
+main,header div{width:min(1180px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header div,.row,.bar,.filters,.links{display:flex;align-items:center;gap:12px}
+header div{height:66px;font-size:16px;font-weight:650}
+header svg{width:32px}
+header span{font-size:14px;color:var(--soft);font-weight:400}
+header small{margin-left:auto;color:var(--soft);font-weight:400}
+h1{font-size:30px;letter-spacing:.5px;margin:32px 0 4px}
+h2{font-size:23px;line-height:1.45;margin:10px 0}
+p{margin:0;color:var(--soft)}
+input,button,select{color:inherit;font:inherit}
+input,select{background:white;border:1px solid #ced8e7;border-radius:9px;height:44px;padding:0 13px;min-width:0}
+input{flex:1}
+button,a,select{cursor:pointer}
+button{border:0;background:none;text-align:left}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #91adff;outline-offset:1px}
+.filters{margin:24px 0 18px}
+.grid{display:grid;grid-template-columns:minmax(330px,39%) minmax(0,1fr);gap:20px;align-items:start}
+section,article{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 16px #20315506;min-width:0}
+section{overflow:hidden}
+.bar{justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
+.bar b{color:var(--ink);font-size:14px}
+#list{max-height:660px;overflow:auto;padding:6px}
+.item{width:100%;display:block;padding:16px;border-radius:10px;border:1px solid transparent}
+.item:hover{background:#f5f7fd}
+.item[aria-pressed=true]{background:#eff3ff;border-color:#b8c9ff}
+.item strong{font-size:16px}
+.item p{color:#34435f;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin:5px 0}
+time,small,.sub{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.row{gap:9px;flex-wrap:wrap}
+.item .row{gap:8px}
+.tag{font-size:12px;line-height:22px;padding:1px 9px;border-radius:6px;background:#e9efff;color:var(--blue);font-weight:600}
+.supported{color:#06725e;background:#e2f7ef}.refuted{color:#ac3746;background:#ffedf0}.blocked{color:#905702;background:#fff2d7}
+.right{margin-left:auto}
+article{padding:clamp(18px,2.6vw,34px);overflow-wrap:anywhere}
+article h3{font-size:14px;margin:21px 0 5px}
+article p{color:#34435f;font-size:15px}
+.topic{color:var(--blue);font-size:13px;font-weight:600}
+.box{padding:16px 18px;background:#f5f7fd;border-radius:10px;margin-top:22px}
+.box h3{margin-top:0}
+.links{margin-top:24px;flex-wrap:wrap}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.primary{padding:9px 15px;border-radius:8px;background:var(--blue);color:white;font-weight:600}
+details{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:13px;color:var(--soft)}
+summary{cursor:pointer}
+code{font:12px/1.7 Consolas,monospace}
+footer{color:var(--soft);font-size:13px;margin:20px 0 38px}
+#more{display:block;margin:8px auto 12px;color:var(--blue)}
+#more[hidden]{display:none}
+@media(max-width:780px){
+ header small{display:none}header div{height:56px}
+ .grid{display:block}#list{max-height:255px}article{margin-top:14px}
+ .filters{flex-wrap:wrap;gap:8px;margin:18px 0 12px}.filters input{flex-basis:100%}
+ .filters select{flex:1;padding:0 6px;font-size:13px}h1{margin-top:20px;font-size:25px}
+ .item{padding:12px}.bar{padding:10px 16px}.item strong{font-size:14px}
+}
+</style>
+<header><div><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#3454d8" rx="10"/><path d="M7 12h22v-4H7zM9 14v13h18V14M15 18h6" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>EngKit <span>/　工程验证</span><a href="map/index.html">项目脑图 ↗</a><small>本地档案　·　只读查阅</small></div></header>
+<main>
+<h1>版本档案</h1>
+<p>选一次验证，查看当时的结论、反例和计算依据。切换查看不会改变当前版本。</p>
+<div class="filters">
+<input type="search" id="q" aria-label="搜索档案" placeholder="按 Ctrl K 搜索功能、版本、事件、样本或原因">
+<select id="feature" aria-label="功能"><option value="">全部功能</option></select>
+<select id="major" aria-label="大版本"><option value="">全部版本</option></select>
+<select id="state" aria-label="验证状态"><option value="">全部状态</option><option value="supported">样本支持</option><option value="refuted">存在反例</option><option value="blocked">前提未齐</option><option value="rollback">仅回滚</option><option value="current">当前选用</option></select>
+</div>
+<div class="grid"><section><div class="bar"><b>事件记录</b><span id="count"></span></div><div id="list"></div><button id="more" hidden>再显示 60 条</button></section>
+<article id="detail" aria-live="polite"></article></div>
+<footer>归档保留历次判定。回滚只更新对应功能的验证版本，代码、当前计算结果和人工审批保持原状。</footer>
+</main>
+<script type="application/json" id="data">[
+  {
+    "action": "record",
+    "actor": "EngKit demo",
+    "blockers": [],
+    "claim": "在给定的 10 个时刻，数值积分结果均应落在解析解的误差限以内。",
+    "failed": [],
+    "feature": "F-001",
+    "id": "000000001-cd57796be0af",
+    "manifest": "4c7c162774abaad4a75d91cb48bba09e0faac58ba96616349e759deaa64f3a5d",
+    "network": "ad9cd650326bb8cb2807bbf4fd6ad6cc54dba770d464af59a73802067958b029",
+    "previous": null,
+    "prior": null,
+    "reason": "基准复算。理想电路放电的 10 个采样点全部在误差限内。",
+    "revision": "fa1211e11a8a82b88c6cf36aef33c8d1fa96f91bb368cc949201789c65733f86",
+    "run": "rc-baseline",
+    "samples": 10,
+    "scope": "仅限理想电路仿真，初始电压 5 V，时间常数 1 秒。",
+    "status": "supported",
+    "target": null,
+    "time": "2026-12-20T05:00:03+00:00",
+    "title": "RC 放电曲线",
+    "version": "v1.0.0"
+  },
+  {
+    "action": "record",
+    "actor": "EngKit demo",
+    "blockers": [],
+    "claim": "在给定的 10 个时刻，数值积分结果均应落在解析解的误差限以内。",
+    "failed": [
+      "S01"
+    ],
+    "feature": "F-001",
+    "id": "000000002-8b66ced9b61d",
+    "manifest": "193f6f899b9666e63aa4b5d2d9968739f79724b9320f738d82c41a2c4f3e027c",
+    "network": "ad9cd650326bb8cb2807bbf4fd6ad6cc54dba770d464af59a73802067958b029",
+    "previous": "000000001-cd57796be0af",
+    "prior": "000000001-cd57796be0af",
+    "reason": "演示反例。刻意让初始读数变成 5.01 V，S01 超限，后续 9 个采样点仍通过。",
+    "revision": "7664f98d14fd09954e16a39ed348489a00f24f62f343416b845c0510b918b344",
+    "run": "rc-fault",
+    "samples": 10,
+    "scope": "仅限理想电路仿真，初始电压 5 V，时间常数 1 秒。",
+    "status": "refuted",
+    "target": null,
+    "time": "2026-12-20T05:00:04+00:00",
+    "title": "RC 放电曲线",
+    "version": "v2.0.0"
+  },
+  {
+    "action": "rollback",
+    "actor": "EngKit demo",
+    "blockers": [],
+    "claim": "在给定的 10 个时刻，数值积分结果均应落在解析解的误差限以内。",
+    "failed": [],
+    "feature": "F-001",
+    "id": "000000003-c7e4eac7f6dc",
+    "manifest": "4c7c162774abaad4a75d91cb48bba09e0faac58ba96616349e759deaa64f3a5d",
+    "network": "ad9cd650326bb8cb2807bbf4fd6ad6cc54dba770d464af59a73802067958b029",
+    "previous": "000000002-8b66ced9b61d",
+    "prior": "000000002-8b66ced9b61d",
+    "reason": "撤回含演示反例的验证版本，恢复查阅 v1.0.0。保留 v2.0.0 的失败现场。",
+    "revision": "fa1211e11a8a82b88c6cf36aef33c8d1fa96f91bb368cc949201789c65733f86",
+    "run": "rc-baseline",
+    "samples": 10,
+    "scope": "仅限理想电路仿真，初始电压 5 V，时间常数 1 秒。",
+    "status": "supported",
+    "target": "000000001-cd57796be0af",
+    "time": "2026-12-20T05:00:04+00:00",
+    "title": "RC 放电曲线",
+    "version": "v1.0.0"
+  }
+]
+</script>
+<script>
+const $=id=>document.getElementById(id), rows=JSON.parse($("data").textContent).reverse();
+const make=(el,tag,text,css="")=>{const n=document.createElement(tag);n.className=css;n.textContent=text;el.append(n);return n};
+const byId=new Map(rows.map(x=>[x.id,x])), latest=new Map(),versions=new Set();
+const words={supported:"样本支持",refuted:"存在反例",blocked:"前提未齐"};
+for(const e of rows){
+ if(!latest.has(e.feature))latest.set(e.feature,e.id);
+ e.major="v"+e.version.match(/\d+/)[0]+".x";versions.add(e.major);
+ e.search=[e.id,e.actor,e.version,e.feature,e.title,e.reason,e.scope,e.claim,e.revision,e.run,e.failed,e.blockers,e.target,e.time].join(" ").toLowerCase()
+}
+for(const x of [...latest.keys()].sort())$("feature").add(new Option(x,x));
+for(const x of [...versions].sort((a,b)=>parseInt(b.slice(1))-parseInt(a.slice(1))))$("major").add(new Option(x,x));
+const current=e=>latest.get(e.feature)===e.id;
+const when=e=>e.time.slice(0,19).replace("T"," ")+" UTC";
+let filtered=[],shown=0;
+function pick(e){
+ for(const b of $("list").children)b.setAttribute("aria-pressed",b.dataset.key===e.id);
+ const a=$("detail");a.replaceChildren();
+ const r=make(a,"div","","row");
+ make(r,"span",e.feature+"　/　"+e.version,"topic");
+ make(r,"span",words[e.status],"tag "+e.status);
+ if(current(e))make(r,"span","当前选用","tag");
+ make(a,"h2",e.title+" · "+(e.target?"回滚验证版本":"记录验证结果"));
+ make(a,"div",when(e)+"　·　"+e.actor,"sub");
+ make(a,"h3",e.target?"为什么回滚":"本次发生了什么");make(a,"p",e.reason);
+ const prior=byId.get(e.prior);
+ if(prior)make(a,"div","上次 "+prior.version+" · "+words[prior.status]+"　→　本次 "+e.version+" · "+words[e.status],"sub");
+ const box=make(a,"div","","box");
+ make(box,"h3",e.samples-e.failed.length+" / "+e.samples+" 个样本在误差限内");
+ make(box,"p",e.claim);
+ if(e.failed.length)make(box,"p","超限样本　"+e.failed.join("、"));
+ if(e.blockers.length)make(box,"p","待解决前提　"+e.blockers.join("、"));
+ make(a,"h3","本次核验范围");make(a,"p",e.scope);
+ const links=make(a,"div","","links"),base="history/"+(e.target||e.id)+"/",root=base+"snapshot/verification/"+e.feature+"/";
+ make(links,"a","打开当时的报告 ↗","primary").href=root+"index.html";
+ make(links,"a","逐点误差").href=root+"acceptance.md";
+ make(links,"a","事件原文").href="history/"+e.id+"/event.json";
+ make(links,"a","材料清单").href=base+"manifest.json";
+ const details=make(a,"details","");make(details,"summary","事件编号、作业与材料指纹");
+ for(const [k,v] of [["事件",e.id],["回到",e.target],["作业",e.run],["数据",e.revision],["网络",e.network]])if(v)make(make(details,"div",k+"　"),"code",v)
+}
+function more(){
+ for(const e of filtered.slice(shown,shown+60)){
+ const b=make($("list"),"button","","item");b.dataset.key=e.id;b.onclick=()=>pick(e);
+ const r=make(b,"div","","row");make(r,"strong",e.version);make(r,"span",words[e.status],"tag "+e.status);
+ if(e.target)make(r,"span","回滚","tag");
+ if(current(e))make(r,"small","当前选用","right");
+ make(b,"p",e.reason);make(b,"time",e.feature+"　·　"+when(e))
+ }
+ shown+=60;$("more").hidden=shown>=filtered.length
+}
+function find(){
+ const q=$("q").value.toLowerCase().trim().split(/\s+/),s=$("state").value;
+ filtered=rows.filter(e=>(!$("feature").value||e.feature===$("feature").value)&&(!$("major").value||e.major===$("major").value)&&(!s||s===e.status||s==="rollback"&&e.target||s==="current"&&current(e))&&q.every(t=>e.search.includes(t)));
+ $("count").textContent=filtered.length+" 条 · 最新在前";$("list").replaceChildren();shown=0;more();
+ if(filtered.length)pick(filtered[0]);else $("detail").textContent="没有符合条件的记录。请更换关键词或放宽筛选。"
+}
+for(const k of ["q","feature","major","state"])$(k).oninput=find;
+document.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("q").focus();$("q").select()}};
+$("more").onclick=more;find();
+</script></html>

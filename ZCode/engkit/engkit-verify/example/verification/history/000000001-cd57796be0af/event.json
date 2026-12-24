@@ -1,0 +1,23 @@
+{
+  "action": "record",
+  "actor": "EngKit demo",
+  "blockers": [],
+  "claim": "在给定的 10 个时刻，数值积分结果均应落在解析解的误差限以内。",
+  "failed": [],
+  "feature": "F-001",
+  "id": "000000001-cd57796be0af",
+  "manifest": "4c7c162774abaad4a75d91cb48bba09e0faac58ba96616349e759deaa64f3a5d",
+  "network": "ad9cd650326bb8cb2807bbf4fd6ad6cc54dba770d464af59a73802067958b029",
+  "previous": null,
+  "prior": null,
+  "reason": "基准复算。理想电路放电的 10 个采样点全部在误差限内。",
+  "revision": "fa1211e11a8a82b88c6cf36aef33c8d1fa96f91bb368cc949201789c65733f86",
+  "run": "rc-baseline",
+  "samples": 10,
+  "scope": "仅限理想电路仿真，初始电压 5 V，时间常数 1 秒。",
+  "status": "supported",
+  "target": null,
+  "time": "2026-12-20T05:00:03+00:00",
+  "title": "RC 放电曲线",
+  "version": "v1.0.0"
+}

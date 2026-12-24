@@ -1,0 +1,20 @@
+{
+  "id": "E-01",
+  "title": "逐点误差",
+  "group": "数值",
+  "statement": "所有样本满足契约规定的绝对与相对组合限。",
+  "scope": "十个指定时刻，单位为 V。",
+  "source": "解析函数与验收契约",
+  "basis": "checked",
+  "needs": [
+    "M-01"
+  ],
+  "checks": [
+    "V-ERROR"
+  ],
+  "materials": [
+    "verification/F-001/reference.py",
+    "verification/F-001/contract.json",
+    "verification/F-001/candidate.py"
+  ]
+}
