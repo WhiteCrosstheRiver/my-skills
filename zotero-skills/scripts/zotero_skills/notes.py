@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import unicodedata
 from pathlib import Path
 
 import bleach
@@ -59,6 +61,46 @@ def split_frontmatter(text):
 
 def render_markdown(text):
     return bleach.clean(MD.render(text), tags={"p", "br", "h1", "h2", "h3", "h4", "h5", "h6", "strong", "em", "s", "blockquote", "ul", "ol", "li", "pre", "code", "table", "thead", "tbody", "tr", "th", "td", "a", "hr", "sup", "sub"}, attributes={"a": ["href", "title"]}, protocols={"http", "https", "zotero", "mailto"}, strip=True)
+
+
+_QUOTES = str.maketrans({"‘": "'", "’": "'", "‚": "'", "′": "'", "“": '"', "”": '"', "„": '"', "″": '"',
+                         "–": "-", "—": "-", "−": "-", "‐": "-", "‑": "-", "­": None, "​": None, "﻿": None})
+
+
+def _norm_forms(text):
+    """Comparable forms of PDF text. Extraction keeps line-break hyphens ("meth-\\nod"), ligatures
+    (ﬁ), curly quotes and full-width characters that an analyst naturally normalizes when quoting;
+    a literal whitespace-only comparison rejected faithful excerpts. Two forms are returned so a
+    real compound split across lines ("state-of-the-\\nart") still matches with its hyphen."""
+    t = unicodedata.normalize("NFKC", text).translate(_QUOTES)
+    joined = re.sub(r"(?<=[^\W\d_])-[ \t]*\r?\n\s*(?=[^\W\d_])", "", t)
+    squash = lambda s: re.sub(r"\s+", "", s).casefold()
+    return {squash(joined), squash(t)}
+
+
+def excerpt_found(excerpt, text, following=""):
+    """True if excerpt occurs verbatim (after normalization) in text, optionally running on into the
+    next page. "…" / "..." mark elisions: every piece must be present, in order, each >= 8 chars."""
+    pieces = [p for p in re.split(r"…|\.\.\.|\[\.\.\.\]", excerpt) if p.strip()]
+    if not pieces:
+        return False
+    # The excerpt must start on the cited page; it may only run on into the next one.
+    start_limit = max(len(h) for h in _norm_forms(text))
+    for hay in _norm_forms(text + ("\n" + following if following else "")):
+        pos, ok = 0, True
+        for n, piece in enumerate(pieces):
+            needle = min(_norm_forms(piece), key=len)
+            if len(needle) < 8:
+                ok = False
+                break
+            i = hay.find(needle, pos)
+            if i < 0 or (n == 0 and i >= start_limit):
+                ok = False
+                break
+            pos = i + len(needle)
+        if ok:
+            return True
+    return False
 
 
 def validate_note(note, claims, evidence):
@@ -121,14 +163,19 @@ def validate_note(note, claims, evidence):
                 text = external[source].get("text", "")
             else:
                 text = pages.get((source, page), "")
+            following = pages.get((source, page + 1), "") if isinstance(page, int) else ""
             excerpt = ref.get("excerpt", "")
-            normalize = lambda s: re.sub(r"\s+", "", s).casefold()
-            if not text or len(excerpt.strip()) < 8 or normalize(excerpt) not in normalize(text):
+            if not text or len(excerpt.strip()) < 8 or not excerpt_found(excerpt, text, following):
                 errors.append(f"Unverifiable excerpt for {cid}: {source} p.{page}")
             if evidence["level"] not in ("fulltext", "partial") and source not in ["abstract", "metadata", *external]:
                 errors.append("Full-text claim without full-text evidence: " + str(cid))
     for cid in set(re.findall(r"\[(C\d+)\]", body)) - seen:
         errors.append("Undefined claim reference: " + cid)
+    if schema == 2 and tier == 'deep' and pages and not any(
+        (ref.get('source'), ref.get('page')) in pages
+        for claim in claims for ref in claim.get('evidence', [])
+    ):
+        errors.append('Deep notes must cite the available full-text pages, not only abstracts/metadata')
     if evidence["level"] != "fulltext" and not re.search("全文.*(?:不可得|缺失|未取得|无法|不完整)|部分全文|仅.*(?:摘要|元数据|页)", body):
         errors.append("Missing full-text limitation disclosure")
     if errors:
@@ -194,6 +241,28 @@ const n=new Zotero.Item('note');n.libraryID=P.library;n.parentItemID=parent.id;n
     manifest = {"schema": 1, "published_at": now(), "library_id": library, "item_key": paper["item_key"], "note_key": result["key"], "markdown_attachment_key": attachment["key"], "content_hash": content_hash, "evidence_hash": metadata["source_hash"], "evidence_level": evidence["level"], "note_tier": metadata.get("note_tier", "legacy"), "claims": claims, "note_path": str(directory / "note.md"), "evidence_path": str(directory / "evidence.json"), "reused": result["reused"]}
     manifest.update(claims_hash=claims_hash, version_hash=version_hash)
     write_json(directory / "publication.json", manifest)
+    # Mirror the note into the item's own storage folder (next to its PDF) so the
+    # generated analysis is filed with the paper it belongs to, not only in the run dir.
+    storage_error = None
+    storage = None
+    try:
+        storage = mcp.storage_dir(paper["item_key"], library)
+        if storage:
+            Path(storage).mkdir(parents=True, exist_ok=True)
+            for name in ["note.md", "claims.json", "evidence.json", "publication.json"]:
+                shutil.copyfile(directory / name, Path(storage) / ("zotero-skills-" + name))
+    except Exception as error:
+        storage_error = str(error)
+    manifest["storage_folder"] = storage if not storage_error else None
+    if storage_error:
+        manifest["storage_copy_error"] = storage_error
+    write_json(directory / "publication.json", manifest)
+    if storage and not storage_error:
+        try:
+            shutil.copyfile(directory / "publication.json", Path(storage) / "zotero-skills-publication.json")
+        except Exception as error:
+            manifest["storage_copy_error"] = str(error)
+            write_json(directory / "publication.json", manifest)
     archive = run.path.parents[1] / "notes" / str(library) / paper["item_key"] / version_hash
     archive.mkdir(parents=True, exist_ok=True)
     for name in ["note.md", "claims.json", "evidence.json", "publication.json"]:
@@ -205,6 +274,7 @@ const n=new Zotero.Item('note');n.libraryID=P.library;n.parentItemID=parent.id;n
             target.write_bytes((directory / name).read_bytes())
     paper.update(status="published", note_key=result["key"], note_hash=content_hash, markdown_attachment_key=attachment["key"])
     if all(p["status"] == "published" for p in run.state["papers"]):
-        run.state["status"] = "complete"
+        from .research import completion_status
+        run.state["status"] = completion_status(run)
     run.save()
     return manifest
